@@ -28,6 +28,9 @@ public class ClienteEmp {
     @Column(nullable = false)
     private Long codigo;
 
+    @Column(nullable = false)
+    private String empresaAdministra;
+
     @Transient
     private String sector;
 
@@ -111,6 +114,13 @@ public class ClienteEmp {
     }
 
 
+    public String getEmpresaAdministra() {
+        return empresaAdministra;
+    }
+
+    public void setEmpresaAdministra(String empresaAdministra) {
+        this.empresaAdministra = empresaAdministra;
+    }
 }
 
 

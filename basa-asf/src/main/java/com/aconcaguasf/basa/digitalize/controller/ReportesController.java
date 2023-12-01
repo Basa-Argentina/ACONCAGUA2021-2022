@@ -89,7 +89,6 @@ public class ReportesController {
                 configReport.getParams().forEach( param -> {
                     parameters.put(param.getParamName(), this.castVariable(reportDTO.getParams().get(param.getParamOrder()), param.getParamType()));
                 });
-
                 parameters.put("copia","ORIGINAL");
                 JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, parameters, connection);
                 parameters.put("copia","DUPLICADO");

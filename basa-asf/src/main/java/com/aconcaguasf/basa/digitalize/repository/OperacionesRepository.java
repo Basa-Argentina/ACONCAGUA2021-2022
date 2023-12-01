@@ -25,11 +25,11 @@ public interface OperacionesRepository extends JpaRepository<Operaciones, Long> 
            Pageable pageable);
 
     /* Buscar todos los requerimientos sin distincion de Sucursal */
-    @Query(value = "SELECT   o FROM Operaciones o where o.deposito_id = 4 " +
-            "AND o.requerimiento.tipoRequerimiento_id like :tipoRequerimiento " +
-            "AND o.tipoOperaciones.descripcion like :estado " +
-            "AND o.clienteEmp.personasJuridicas.id like :cliente " +
-            "AND o.fechaEntrega > :date ")
+  @Query(value = "SELECT   o FROM Operaciones o where o.deposito_id = 4 " +
+           "AND o.requerimiento.tipoRequerimiento_id like :tipoRequerimiento " +
+          "AND o.tipoOperaciones.descripcion like :estado " +
+          "AND o.clienteEmp.personasJuridicas.id like :cliente " +
+          "AND o.fechaEntrega > :date ")
 
     Page<Operaciones> findByAllBranchOfficeFilters(@Param("tipoRequerimiento") String tipoRequerimiento,
                                                    @Param("estado") String estado,

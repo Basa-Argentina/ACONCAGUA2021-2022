@@ -125,6 +125,10 @@ app.controller('remitoCtrl', function ($scope,
                         $scope.disableTurnoRemitoProceso = true;
                     }
                 }
+                if ($scope.remitoProceso.elementos_de_baja && $scope.remitoProceso.elementos_de_baja.length > 0) {
+                    messageFactory.errorAlert('Existen Elementos Dados de Baja en La Lectura Ingresada');
+                    // Puedes agregar más lógica aquí según sea necesario
+                }
 
                 if ($scope.remitoProceso.cantidad_elementos > $scope.remitoProceso.elementos_agrupados.length && $scope.remitoProceso.tipo_requerimiento === CONST.RQ_TIPO_RET_CANT){
                     messageFactory.warnAlert('La cantidad de lecturas es menor a la cantidad de elementos declarados en el remito');

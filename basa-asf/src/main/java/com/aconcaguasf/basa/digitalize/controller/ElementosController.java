@@ -21,6 +21,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.io.IOException;
 import java.security.Principal;
+import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
@@ -64,14 +65,28 @@ public class ElementosController {
      * @throws Exception
      */
 
-        @ResponseBody
-        @RequestMapping(value = "/elementos/por_lista", method = RequestMethod.POST)
-        public  List<Elementos> listaElementos(@RequestBody final List<Long> elementoId, @AuthenticationPrincipal Principal principal){
+      //  @ResponseBody
+      //  @RequestMapping(value = "/elementos/por_lista", method = RequestMethod.POST)
+  /*      public  List<Elementos> listaElementos(@RequestBody final List<Long> elementoId, @AuthenticationPrincipal Principal principal){
             List<Elementos> elementos = null;
             if(!elementoId.isEmpty()) {
                 elementos = elementosRepository.findByElementosIds(elementoId);
             }
             return elementos;
+    }*/
+        @ResponseBody
+        @RequestMapping(value = "/elementos/por_lista", method = RequestMethod.POST)
+    public List<Elementos> listaElementos(@RequestBody final List<Long> elementoId, @AuthenticationPrincipal Principal principal) {
+        List<Elementos> elementos = new ArrayList<>();
+
+        if (!elementoId.isEmpty()) {
+            int batchSize = 300; // Define el tamaño del lote
+            for (int i = 0; i < elementoId.size(); i += batchSize) {
+                List<Long> batch = elementoId.subList(i, Math.min(i + batchSize, elementoId.size()));
+                elementos.addAll(elementosRepository.findByElementosIds(batch));
+            }
+        }
+            return elementos.isEmpty() ? null : elementos;
     }
 
     @ResponseBody

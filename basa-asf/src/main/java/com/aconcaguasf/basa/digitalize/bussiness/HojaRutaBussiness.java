@@ -74,15 +74,13 @@ public class HojaRutaBussiness {
         RequerimientoHdrDTO requerimientoHdrDTO = new RequerimientoHdrDTO();
         Requerimiento requerimiento = requerimientoRepository.findRequerimientosById(idReq);
         Operaciones operacion = operacionesRepository.findFirstByRequerimiento_id(idReq);
-
         requerimientoHdrDTO.setIdReq(requerimiento.getId());
         requerimientoHdrDTO.setNumReq(Long.parseLong(requerimiento.getNumero()));
         requerimientoHdrDTO.setIdTipoReq(requerimiento.getTipoRequerimiento().getId());
         requerimientoHdrDTO.setDescTipoReq(requerimiento.getTipoRequerimiento().getDescripcion());
 
         if (operacion.getCantidadPendientes() != null)
-            requerimientoHdrDTO.setCantElementos((requerimiento.getCantidad() != null) ? requerimiento.getCantidad().longValue() : operacion.getCantidadPendientes());
-
+        requerimientoHdrDTO.setCantElementos((requerimiento.getCantidad() != null) ? requerimiento.getCantidad().longValue() : operacion.getCantidadPendientes());
         requerimientoHdrDTO.setDireccionCliente(requerimiento.getClientesDirecciones().getDirecciones().getDireccionCompleta());
         requerimientoHdrDTO.setLocalidadCliente(requerimiento.getClientesDirecciones().getLocalidades().getNombre());
         requerimientoHdrDTO.setProvinciaCliente(requerimiento.getClientesDirecciones().getProvincias().getNombre());
@@ -93,7 +91,7 @@ public class HojaRutaBussiness {
         requerimientoHdrDTO.setElementos(new ArrayList<>());
         requerimientoHdrDTO.setObservaciones(requerimiento.getObservaciones());
         requerimientoHdrDTO.setSolicitante(requerimiento.getEmpSolicitante().getPersonasFisicas().getNombreCompleto());
-        requerimientoHdrDTO.setFechaEntrega(StringHelper.getInstance().dateToString(requerimiento.getFechaEntrega(), "dd/mm/yyyy"));
+        requerimientoHdrDTO.setFechaEntrega(StringHelper.getInstance().dateToString(operacion.getFechaEntrega(), "dd/mm/yyyy"));
         requerimientoHdrDTO.setTipoMovimiento(requerimiento.getTipoRequerimiento().getTipoMovimiento());
         requerimientoHdrDTO.setUsuarioAsignado(StringHelper.getInstance().capitalize(operacion.getUsrAsignado() != null ? operacion.getUsrAsignado().getPersonasFisicas().getNombreCompleto() : ""));
         Optional<ClienteEmpleados> clientEmpleado = operacion.getClienteEmp().getClienteEmpleados().stream().filter(clienteEmpleado -> clienteEmpleado.getCelular().length() > 0).findFirst();

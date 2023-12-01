@@ -22,6 +22,7 @@ public class RemitoProcesoDTO {
     private List<Long>           idLecturasPlanta;
     private List<Long>           idLecturasCamion;
     private List<ElementoRemito> elementosAgrupados;
+    private List<ElementoRemito> elementosDeBaja;
     private String               metodo;
 
 
@@ -123,6 +124,7 @@ public class RemitoProcesoDTO {
         this.elementosAgrupados.add(elementoRemito);
     }
 
+
     public Long getNumeroRequerimiento() {
         return numeroRequerimiento;
     }
@@ -169,6 +171,19 @@ public class RemitoProcesoDTO {
 
     public void setMetodo(String metodo) {
         this.metodo = metodo;
+    }
+
+    public List<ElementoRemito> getElementosDeBaja() {
+        return elementosDeBaja;
+    }
+
+    public void setElementosDeBaja(List<ElementoRemito> elementosDeBaja) {
+        this.elementosDeBaja = elementosDeBaja;
+    }
+    public void addElementosDeBaja(ElementoRemito elementoRemito){
+        if (this.elementosDeBaja == null)
+            this.elementosDeBaja = new ArrayList<>();
+        this.elementosDeBaja.add(elementoRemito);
     }
 
     public static class ElementoRemito extends RemitoProcesoDTO{

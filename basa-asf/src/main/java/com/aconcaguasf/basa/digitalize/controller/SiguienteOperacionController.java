@@ -122,7 +122,7 @@ public class SiguienteOperacionController {
     private static final String PENDIENTE      = "Pendiente";
     private static final String EN_TRANSITO    = "En Transito";
     private static final String OMITIDO        = "Omitido";
-    private static final String MENSAJE        = "mensaje";
+    private static final String MENSAJE        = "Mensaje";
 
     /**
      * Asignar Tarea View
@@ -155,16 +155,23 @@ public class SiguienteOperacionController {
 
         UsersxGrupo user = brokerUsuario.getUser();
         Operaciones operacion = brokerUsuario.getOperacion();
-        if (operacion.getRequerimiento().getTipoRequerimiento_id().equals("1")) {
+        int tipo= 0;
+        if (operacion.getRequerimiento().getTipoRequerimiento_id().equals("1")||operacion.getRequerimiento().getTipoRequerimiento_id().equals("24")||operacion.getRequerimiento().getTipoRequerimiento_id().equals("9")||operacion.getRequerimiento().getTipoRequerimiento_id().equals("26") ) {
+           if (operacion.getRequerimiento().getTipoRequerimiento_id().equals("26")){
+               tipo= 10;
+           }else {
+               tipo = 1;
+           }
             Users currentUser = userRepository.findByUsername(principal.getName());
 
             // Primero verifico que el usuario posea la cantidad necesaria de etiquetas a reservar para el requerimiento
-            Integer cantidadElementosDisponibles = elementosRepository.getCantidadDisponible(1, operacion.getClienteAsp_id(),currentUser.getId());
+
+            Integer cantidadElementosDisponibles = elementosRepository.getCantidadDisponible(tipo, operacion.getClienteAsp_id(), currentUser.getId());
 
             if (operacion.getCantidadPendientes() > cantidadElementosDisponibles)
                 throw new Exception("No posees la cantidad necesaria de etiquetas disponible.");
 
-            elementosRepository.updateReserva(operacion.getCantidadPendientes(), operacion.getRequerimiento_id().toString(), 1, operacion.getClienteAsp_id(), currentUser.getId());
+            elementosRepository.updateReserva(operacion.getCantidadPendientes(), operacion.getRequerimiento_id().toString(), tipo, operacion.getClienteAsp_id(), currentUser.getId());
             List<Elementos> elementosList = elementosRepository.findByReqId(operacion.getRequerimiento_id().toString());
             if (elementosList.size() != operacion.getCantidadPendientes())
                 throw new Exception("No Hay etiquetas disponibles");
@@ -206,7 +213,6 @@ public class SiguienteOperacionController {
     public void operacionesSiguiente(@RequestBody final List<Long> idOperacionActual, @AuthenticationPrincipal Principal principal) throws Exception {
 
         Users currentUser = userRepository.findByUsername(principal.getName());
-
         for (Long id : idOperacionActual) {
             Operaciones operaciones = operacionesRepository.findOne(id);
             operaciones.setTipoOperacion_id(operaciones.getTipoOperaciones().getTipoOperacionSiguiente_id() == null ? operaciones.getTipoOperacion_id() : operaciones.getTipoOperaciones().getTipoOperacionSiguiente_id().toString());
@@ -231,8 +237,6 @@ public class SiguienteOperacionController {
                             Elementos elem = elementosRepository.findByElementosIds1(Long.parseLong(rel.getElemento_id()));
                             elem.setEstado("De Baja");
                             elementosRepository.save(elem);
-
-
                   }
                 }
           }
@@ -331,8 +335,10 @@ public class SiguienteOperacionController {
                 operacion.getRequerimiento().setCantidad(cantidadPendientes);
                 requerimientoRepository.save(operacion.getRequerimiento());
             }
+
             operacion.setCantidadPendientes(cantidadPendientes);
             operacionesRepository.save(operacion);
+
 
         }
 
@@ -385,16 +391,13 @@ public class SiguienteOperacionController {
 
         Operaciones operaciones = remito.getOperacion();
         String numeroSinPrefijo;
-
         Series serie = seriesRepository.findOne((long) 1);
         numeroSinPrefijo = serie.getUltNroImpreso().isEmpty() ? "1" : serie.getUltNroImpreso();
-
         Long numeroSinPrefijoLong = (Long.parseLong(numeroSinPrefijo) + (long) 1);
         serie.setUltNroImpreso(numeroSinPrefijoLong.toString());
         seriesRepository.save(serie);
         Remitos remitoNuevo = new Remitos();
         remitoNuevo.setCantidadElementos(operaciones.getCantidadPendientes());
-
         remitoNuevo.setEstado(PENDIENTE);
         LocalDate date = LocalDate.now();
         java.sql.Date sqlDate = java.sql.Date.valueOf(date);
@@ -444,7 +447,6 @@ public class SiguienteOperacionController {
                 remitosDetalle.setElemento_id(Long.parseLong(el.getElemento_id()));
                 remitosDetalle.setRemito_id(remitoNuevo.getId());
                 remitosDetalleRepository.save(remitosDetalle);
-
                 if (remitoNuevo.getIngresoEgreso().equals(Const.REQ_TIPO_MOV_EGRESO)){
                     Users user = userRepository.findByUsername(principal.getName());
                     elementosBussiness.crearElementoHistorico(el.getCodigoElemento().getCodigo(), operaciones.getClienteAsp_id(), operaciones.getClienteEmp_id(), user.getId(), Const.ACCION_MS017ELE);
@@ -459,6 +461,7 @@ public class SiguienteOperacionController {
         Requerimiento req = operaciones.getRequerimiento();
         req.setRemito_id(remitoNuevo.getId());
         req.setCantidad(operaciones.getCantidadPendientes());
+        req.setFechaEntrega(operaciones.getFechaEntrega());
         requerimientoRepository.save(req);
 
         operaciones.setTipoOperacion_id(operaciones.getTipoOperaciones().getTipoOperacionSiguiente_id() == null ? operaciones.getTipoOperacion_id() : operaciones.getTipoOperaciones().getTipoOperacionSiguiente_id().toString());
@@ -510,6 +513,7 @@ public class SiguienteOperacionController {
             op.setTipoOperacion_id("48");
             op.setEstado(FINALIZADO_OK);
             Requerimiento requerimiento = op.getRequerimiento();
+            requerimiento.setFechaEntrega(op.getFechaEntrega());
             requerimiento.setEstado(FINALIZADO_ASP);
             requerimientoRepository.save(requerimiento);
         }
@@ -574,6 +578,8 @@ public class SiguienteOperacionController {
         if (tipoLegajo.contains(operacion.getRequerimiento().getTipoRequerimiento_id())) idListaConceptos = new Integer[]{14};
 
         Operaciones clonOperacion           = new Operaciones();
+
+
         List<RelacionOpEl> elementosUpdate  = new ArrayList<>();
         Integer pendientesOriginal          = operacion.getCantidadPendientes();
         Integer omitidosOriginal            = operacion.getCantidadOmitidos();
@@ -765,13 +771,12 @@ public class SiguienteOperacionController {
     @ResponseBody
     @RequestMapping(value = "/siguiente_operacion/finalizar/save", method = POST)
     public void finalizar(@RequestBody Operaciones operacion, @AuthenticationPrincipal Principal principal) {
-
         operacion.setUsuarioFinalizo_id(userRepository.findByUsername(principal.getName()).getId());
-        operacion.setOrigen_finalizado("Finalizacion manual ASF.");
+        operacion.setOrigen_finalizado("Finalizacion manual POR BOTON FINALIZAR");
         operacion.setTipoOperacion_id("48");
-        operacion.setEstado("Finalizado ERROR");
+        operacion.setEstado("Finalizado OK");
         Requerimiento requerimiento = operacion.getRequerimiento();
-        requerimiento.setEstado("Finalizado ERROR");
+        requerimiento.setEstado("Finalizado OK");
         requerimientoRepository.save(requerimiento);
 
         for (RelacionOpEl rel : operacion.getRelacionOpEl()) {
@@ -785,9 +790,9 @@ public class SiguienteOperacionController {
     @ResponseBody
     @RequestMapping(value = "/siguiente_operacion/cancelar/save", method = POST)
     public void cancelar(@RequestBody Operaciones operacion, @AuthenticationPrincipal Principal principal) {
-
         operacion.setTipoOperacion_id("75");
         operacion.setEstado("Cancelado");
+        operacion.setUsuarioFinalizo_id(userRepository.findByUsername(principal.getName()).getId());
         Requerimiento requerimiento = operacion.getRequerimiento();
         requerimiento.setEstado("Cancelado");
         requerimientoRepository.save(requerimiento);
@@ -817,7 +822,6 @@ public class SiguienteOperacionController {
             JSONObject obj = new JSONObject();
             return obj.put(MENSAJE, "Aguarde, los Elementos se Encuentran en  Proceso de Digitalizacion").toString();
        }
-
        }
 
     @PreAuthorize("hasAuthority('2')")
@@ -900,49 +904,41 @@ public class SiguienteOperacionController {
             String elem = elementosRepository.findByIdString(Long.parseLong(movimiento.getElemento_id()));
                 listAsunto1.append("- " + elem + espacio + "<b>De Baja</b> " + nuevalinea);
                 listSum.add(elem);
-
-
-
         });
-
         if (!listSum.isEmpty()) {
             listAsunto.append(listAsunto1 + nuevalinea);
             listAsunto.append("En Total : " + listSum.size() + nuevalinea);
             listAsunto.append(nuevalinea);
         }
-
         if (!listSum1.isEmpty()) {
             listAsunto.append(listAsunto2 + nuevalinea);
             listAsunto.append("En Total : " + listSum1.size() + nuevalinea);
             listAsunto.append(nuevalinea);
         }
-
         String fin2 = addColor("Muchas gracias por su colaboraci&#243;n " + nuevalinea + " Saludos Cordiales", Color.black);
         listAsunto.append(nuevalinea);
-        //   listAsunto.append(fin + nuevalinea);
+        // listAsunto.append(fin + nuevalinea);
         listAsunto.append(fin2 + nuevalinea);
         enviarConGMail(destinatario,asunto,listAsunto,destinatario1);
     }
 
     private static void enviarConGMail(String destinatario, String asunto, StringBuilder cuerpo ,String destinatario1) throws Exception {
-
         // Esto es lo que va delante de @gmail.com en tu cuenta de correo. Es el
         // remitente tambiÃ©n.
         String remitente = "pedidos@basaargentina.com.ar"; // Para la direcciÃ³n nomcuenta@gmail.com
-        String clave = "Pedidos202101";
+        String clave = "BcOpedidos+1asa..";
         Properties props = System.getProperties();
         props.put("mail.smtp.host", "mail.basaargentina.com.ar"); // El servidor SMTP de Google
         props.put("mail.smtp.user", remitente);
         props.put("mail.smtp.clave", clave); // La clave de la cuenta
         props.put("mail.smtp.auth", "true"); // Usar autenticaciÃ³n mediante usuario y clave
-        props.put("mail.smtp.starttls.enable", "true"); // Para conectar de manera segura al servidor SMTP
-        //	props.put("mail.smtp.ssl.trust", "smtp.gmail.com"); // Fixed
-        props.put("mail.smtp.port", "366"); //
-        // El puerto SMTP seguro de Google
+        //  props.put("mail.smtp.starttls.enable", "true"); // Para conectar de manera segura al servidor SMTP
+        //props.put("mail.smtp.ssl.trust", "smtp.gmail.com"); // Fixed
 
+        props.put("mail.smtp.port", "26"); //
+        // El puerto SMTP seguro de Google
         Session session = Session.getDefaultInstance(props);
         MimeMessage message = new MimeMessage(session);
-
         try {
             message.setFrom(new InternetAddress(remitente));
             message.addRecipients(Message.RecipientType.TO, "jefedeplanta@basaargentina.com.ar");
@@ -964,9 +960,7 @@ public class SiguienteOperacionController {
             messageBodyPart.setDataHandler(new DataHandler(fds));
             messageBodyPart.setHeader("Content-ID", "<image>");
 
-            // add image to the multipart
             multipart.addBodyPart(messageBodyPart);
-            // put everything together
             message.setContent(multipart ,"text/html");
 
             Transport transport = session.getTransport("smtp");
@@ -984,6 +978,7 @@ public class SiguienteOperacionController {
             System.out.println("Error D");
         }
     }
+
     public static String addColor(String msg, Color color) {
         String hexColor = String.format("#%06X",  (0xFFFFFF & color.getRGB()));
         String colorMsg = "<FONT COLOR=\"#" + hexColor + "\">" + msg + "</FONT>";

@@ -88,6 +88,7 @@ public interface ElementosRepository extends JpaRepository<Elementos, Long> {
     @Query("SELECT id FROM Elementos WHERE codigo = :codigo AND clienteAsp_id = :clienteAsp")
     Long findIdByCodigoAndClienteAsp(@Param("codigo") String codigo, @Param("clienteAsp") Long clienteAsp);
 
+
  //   @Query("SELECT id  ,codigo , estado  FROM Elementos  WHERE codigo like :cod ")
  //   List<Elementos> findByCodService(@Param("cod") String cod) ;
 

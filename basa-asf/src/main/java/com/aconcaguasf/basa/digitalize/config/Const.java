@@ -50,7 +50,8 @@ public class Const {
     public static final String ELEM_ESTADO_EN_CLIENTE  = "En el Cliente";
     public static final String ELEM_ESTADO_PLANTA      = "En Planta";
     public static final String ELEM_ESTADO_TRANSITO    = "En Transito";
-    public static final String ELEM_ESTADO_SALIDA    = "En Salida";
+    public static final String ELEM_ESTADO_EN_BAJA     = "De Baja";
+
 
     // Codigos de error
     public static final String ERR_100 = "100";
@@ -100,5 +101,6 @@ public class Const {
     // Mensajes de Error
     public static final String INCONSISTENCIA_DB     = "Se detectó inconsistencia en la base de datos";
     public static final String INCONSISTENCIA_DB_HDR = "Se encontraron varias hojas de rutas vinculadas al requerimiento";
+
 
 }

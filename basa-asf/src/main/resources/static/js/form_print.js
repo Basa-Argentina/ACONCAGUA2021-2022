@@ -145,13 +145,13 @@ const genRemito = function (row, elementos, tipo, empresa, nroRemito, nroHoja) {
  * @param nroRemito
  */
 const printRemito = function (row, codigoEmpresa, nroRemito) {
-    const codEmpresa = row.clienteEmp.empresa_id;
+    const codEmpresa = row.clienteEmp.empresaAdministra;
     remito = new jsPDF('p', 'pt', 'A5');
     nroRemito = String("000000000000".substr(String(nroRemito).length) + String(nroRemito));
 
     /* Data initialization*/
     const empresa = [];
-    empresa[20004] = {
+    empresa["Basa"] = {
         cuit: "30-69467417-4",
         ingresosBrutos: "913-6359179",
         establecimiento: "04 - 0427935 - 00",
@@ -160,7 +160,7 @@ const printRemito = function (row, codigoEmpresa, nroRemito) {
         logo: logoBasa,
         pieFirma: "POR BASA: "
     };
-    empresa[2] = {
+    empresa["Custodia"] = {
         cuit: "30-69032695-3",
         ingresosBrutos: "0426297",
         establecimiento: "04 - 0426297 - 00",
@@ -176,12 +176,10 @@ const printRemito = function (row, codigoEmpresa, nroRemito) {
     let fin = 33;
     let nroHoja = 1;
     for (let i = 1; i <= ((row.requerimiento.tipoRequerimiento.id === 1) ? 1 : Math.ceil(cantidadElementos / 33)); i++) {
-
         let elementos = row.relacionOpEl.slice(inicio, fin);
         genRemito(row, elementos, "ORIGINAL", empresa[codEmpresa], nroRemito, nroHoja);
         remito.addPage();
         genRemito(row, elementos, "DUPLICADO", empresa[codEmpresa], nroRemito, nroHoja);
-
         inicio = inicio + 33;
         if (fin <= cantidadElementos && row.requerimiento.tipoRequerimiento.id !== 1)
             remito.addPage();
@@ -191,9 +189,7 @@ const printRemito = function (row, codigoEmpresa, nroRemito) {
     }
 
     remito.autoPrint();
-
     const url = remito.output('bloburl');
-
     const w = window.open(url);
     if (w == null || typeof(w) == 'undefined') return;
     else w.focus();
@@ -674,9 +670,15 @@ const genCaja = function (item) {
     legajo.setFont("arial");
     legajo.addImage(img,1, 10, 90, 25);
     legajo.setFontSize(35);
-    legajo.text(String(Number(item.codigo.substr(2,item.codigo.length))),2, 10);
+  //  legajo.text(String(Number(item.codigo.substr(2,item.codigo.length))),2, 10);
+    if (String(Number(item.codigo.substr(0,2))) === "13") {
+        legajo.text(String(Number(item.codigo.substr(6,item.codigo.length))),50, 10);
+    }else{
+    legajo.text(String(Number(item.codigo.substr(2,item.codigo.length))),50, 10);
+    }
     legajo.setFontSize(24);
-    legajo.text(cliente, 60, 8);
+ //   legajo.text(cliente, 60, 8);
+    legajo.text(cliente, 2, 10);
     legajo.setFontSize(14);
     legajo.text("ASP 2.0", 92, 30, "", 90);
 

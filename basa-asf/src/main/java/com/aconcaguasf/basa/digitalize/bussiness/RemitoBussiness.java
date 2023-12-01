@@ -63,6 +63,7 @@ public class RemitoBussiness {
             List<String> codElementosSobrantesCamion = new ArrayList<>(),
                     codElementosFaltantesCamion = new ArrayList<>(),
                     codElemFaltantesPlanta      = new ArrayList<>();
+
             List<Lecturas> lecturasPlanta;
             Lecturas lecturaCamion;
             Requerimiento requerimiento;
@@ -124,6 +125,7 @@ public class RemitoBussiness {
         lecturasPlanta    = lecturasRepository.findLectura(Const.LECTURA_PLANTA);
         lecturaCamion     = lecturasRepository.findLecturaByRemito(numeroRemito, Const.LECTURA_CAMION);
 
+
         if (lecturasPlanta.size() == 0)
             return new ResponseDTO(Const.ERR, "No se encontraron lecturas de planta");
         if (lecturaCamion == null)
@@ -139,7 +141,7 @@ public class RemitoBussiness {
         );
 
         if (operacion.getRequerimiento().getTipoRequerimiento().getId().equals(Const.REQ_TIPO_RETIRO_CAJA_CANT)){
-
+            List<Elementos> elementosDeBaja = new ArrayList<>();
             lecturaCamion.getLecturasDetallesList().forEach(elemLectura -> {
                 remitoProcesoDTO.addIdLecturasCamion(elemLectura.getId());
                 Elementos elemento = elementosRepository.findOne(elemLectura.getElemento_id());
@@ -152,7 +154,7 @@ public class RemitoBussiness {
                                     Const.ELEM_COD_GRUPO_GUARDA,
                                     Const.ELEM_GRUPO_GUARDA,
                                     codCargaGC.get()));
-                }else{
+                }else if (elemento.getEstado().equalsIgnoreCase(Const.ELEM_ESTADO_EN_CONSULTA)){
                     codCargaDC.set(this.getCodCargaMov(ultimoCodigoCarga, codCargaDC.get(), codCargaGC.get()));
                     remitoProcesoDTO.addElementoAgrupado(
                             new RemitoProcesoDTO.ElementoRemito(elemLectura.getElemento_id(),
@@ -161,13 +163,22 @@ public class RemitoBussiness {
                                     Const.ELEM_GRUPO_DEVOLUCION,
                                     codCargaDC.get()));
 
-                }
+                } else if (elemento.getEstado().equalsIgnoreCase(Const.ELEM_ESTADO_EN_BAJA)) {
+                // Agregar elementos marcados como 'De Baja' a la lista
+               // elementosDeBaja.add(elemento);
+                    remitoProcesoDTO.addElementosDeBaja(
+                            new RemitoProcesoDTO.ElementoRemito(elemLectura.getElemento_id(),
+                                    elemLectura.getCodigoBarras(),
+                                    Const.ELEM_COD_GRUPO_DEVOLUCION,
+                                    Const.ELEM_GRUPO_DEVOLUCION,
+                                    codCargaDC.get()));
+            }
             });
 
             codElemFaltantesPlanta = lecturaCamion.getLecturasDetallesList()
                     .stream()
                     .filter(elemCamion -> {
-                        if (lecturaPendPlantaGlobal.stream().anyMatch(elemPlanta -> elemPlanta.getElemento_id().equals(elemCamion.getElemento_id()))){
+                        if (lecturaPendPlantaGlobal.stream().anyMatch(elemPlanta -> elemPlanta.getElemento_id().equals(elemCamion.getElemento_id()))) {
                             remitoProcesoDTO.addIdLecturasPlanta(lecturaPendPlantaGlobal
                                     .stream()
                                     .filter(elemPlanta -> elemPlanta.getElemento_id().equals(elemCamion.getElemento_id()))
@@ -180,7 +191,6 @@ public class RemitoBussiness {
                     })
                     .map(elemCamion -> elemCamion.getCodigoBarras())
                     .collect(Collectors.toList());
-
         }else{
             List<RemitosDetalle> remitosDetalles = remitosDetalleRepository.findByRemitos(operacion.getRequerimiento().getRemito().getId()) ;
             remitosDetalles.forEach(detalle ->{
@@ -251,19 +261,19 @@ public class RemitoBussiness {
     }
 
     public ResponseDTO procesarRemito(Principal principal, RemitoProcesoDTO remitoProceso) throws Exception {
+
             Users currentUser = userRepository.findByUsername(principal.getName());
             Long userJose = currentUser.getId();
-        if (userJose == 60264 || userJose == 60446 || userJose == 60595 || userJose == 60359) {
+
+        if (userJose == 60264 || userJose == 60446 || userJose == 60595 || userJose == 60359  || userJose == 30187) {
             Operaciones operaciones = operacionesRepository.findFirstByRequerimiento_id(requerimientoRepository.findIdReqNroReq(remitoProceso.getNumeroRequerimiento()));
             operaciones.setFechaEntrega(this.getFechaEntrega(remitoProceso.getFechaEntregaRemito(), remitoProceso.getTurno()));
             operaciones.getRequerimiento().setFechaEntrega(this.getFechaEntrega(remitoProceso.getFechaEntregaRemito(), remitoProceso.getTurno()));
             operaciones.getRequerimiento().getRemito().setFechaEntrega(this.getFechaEntrega(remitoProceso.getFechaEntregaRemito(), remitoProceso.getTurno()));
 
             boolean flagModifyElements = false;
-
           //  if (operaciones.getRequerimiento().getTipoRequerimiento().getId().equals(Const.REQ_TIPO_RETIRO_CAJA_CANT) && remitoProceso.getElementosAgrupados().size() != operaciones.getRequerimiento().getRemito().getCantidadElementos()) {
                if (operaciones.getRequerimiento().getTipoRequerimiento().getId().equals(Const.REQ_TIPO_RETIRO_CAJA_CANT) ) {
-
                     flagModifyElements = true;
             } else {
                 if (remitoProceso.getElementosAgrupados().size() > operaciones.getRequerimiento().getRemito().getCantidadElementos()) {
@@ -288,7 +298,7 @@ public class RemitoBussiness {
                     RemitosDetalle remitoDetalle = new RemitosDetalle();
                     remitoDetalle.setElemento_id(elementoRemitoDTO.getIdElemento());
                     remitoDetalle.setRemito_id(operaciones.getRequerimiento().getRemito_id());
-                    remitosDetalleRepository.save(remitoDetalle);
+                   remitosDetalleRepository.save(remitoDetalle);
                 }
 
                 movimientosBussiness.crearMovimiento(operaciones.getRequerimiento().getTipoRequerimiento().getTipoMovimiento().toUpperCase(),
@@ -301,14 +311,12 @@ public class RemitoBussiness {
                         operaciones.getRequerimiento().getRemito().getNumRequerimiento(),
                         elementoRemitoDTO.getCodigoCarga()
                 );
-
                 elementosBussiness.crearElementoHistorico(elementoRemitoDTO.getCodigoElemento(),
                         operaciones.getClienteAsp_id(),
                         operaciones.getClienteEmp_id(),
                         currentUser.getId(),
                         Const.ACCION_MS018ELE
                 );
-
             });
 
             operaciones.getRelacionOpEl().forEach(elemOp -> {
@@ -327,7 +335,7 @@ public class RemitoBussiness {
 
                     remitosDetalleRepository.delete(idRemitoDetalle);
                     relacionOpElRepository.delete(elemOp.getId());
-                    movimientoRemitoRepository.save(movimientoRemito);
+                  movimientoRemitoRepository.save(movimientoRemito);
                 } else if (elemOp.getEstado().equalsIgnoreCase(Const.PENDIENTE)) {
                     elemOp.setEstado(Const.PROCESADO);
                     elemento.setEstado(Const.ELEM_ESTADO_GUARDA);
@@ -337,58 +345,46 @@ public class RemitoBussiness {
                        // elementosBussiness.crearElementoHistorico(elemContenido.getCodigo(), elemContenido.getClienteAsp_id()
                         //        , elemContenido.getClienteEmp_id(),userJose, "INGRESO");
                      });
-
-                    elementosRepository.save(elemento);
+                   elementosRepository.save(elemento);
                     elementosRepository.save(elementosContendor);
                     relacionOpElRepository.save(elemOp);
                 }
             });
-
             operaciones.setCantidadProcesados((int) operaciones.getRelacionOpEl().stream().filter(elemento -> elemento.getEstado().equalsIgnoreCase(Const.PROCESADO)).count());
             operaciones.setCantidadPendientes((int) operaciones.getRelacionOpEl().stream().filter(elemento -> elemento.getEstado().equalsIgnoreCase(Const.PENDIENTE)).count());
 
             if (operaciones.getRequerimiento().getRemito().getCantidadElementos() != operaciones.getCantidadProcesados()) {
                 Integer diferencia = operaciones.getCantidadProcesados() - operaciones.getRequerimiento().getRemito().getCantidadElementos();
                 MovimientoRemito movimientoRemito = new MovimientoRemito();
-
                 movimientoRemito.setIdRemito(operaciones.getRequerimiento().getRemito().getId());
                 movimientoRemito.setFecha(Calendar.getInstance());
                 movimientoRemito.setCantidadAnterior((long) operaciones.getRequerimiento().getRemito().getCantidadElementos());
                 movimientoRemito.setMovimiento("Cantidad de elementos " + (diferencia < 0 ? "reducida " : "aumentada ") + "en " + Math.abs(diferencia));
                 movimientoRemitoRepository.save(movimientoRemito);
-
                 operaciones.getRequerimiento().getRemito().setCantidadElementos(operaciones.getCantidadProcesados());
             }
-
          //Envio de Correos de Remito
             Remitos remito = remitosRepository.findByNumeroSinPrefijo(remitoProceso.getNumeroRemito().toString());
             String descCliente = operaciones.getClienteEmp().getPersonasJuridicas().getRazonSocial();
             String mail = userRepository.findemailUser(operaciones.getRequerimiento().getEmpleadoSolicitante_id());
-           this.envioCorreoRemito(remito,remitoProceso.getNumeroRemito(),descCliente,mail,operaciones);
-
+            this.envioCorreoRemito(remito,remitoProceso.getNumeroRemito(),descCliente,mail,operaciones);
             operaciones.getRequerimiento().getRemito().setEstado(Const.PROCESADO);
-
+           // operaciones.getRequerimiento().getRemito().setFechaEntrega(operaciones.getFechaEntrega());
             operaciones.setTipoOperacion_id("48");
             operaciones.setEstado(Const.FINALIZADO_OK);
             operaciones.setOrigen_finalizado("Pantalla Remitos");
             operaciones.getRequerimiento().setEstado(Const.FINALIZADO_OK);
-
+           // operaciones.getRequerimiento().setFechaEntrega(operaciones.getFechaEntrega());
             operacionesRepository.save(operaciones);
             remitosRepository.save(operaciones.getRequerimiento().getRemito());
             requerimientoRepository.save(operaciones.getRequerimiento());
-
             this.cambiarEstadoLecturas(remitoProceso.getIdLecturasPlanta(), remitoProceso.getIdLecturasCamion(), remitoProceso.getElementosSobrantesCamion(), flagModifyElements);
-
             return new ResponseDTO(Const.OK, "El remito ha sido procesado");
-
         } else {
-
             return new ResponseDTO(Const.ERR, "Error. No tiene permisos Para Realizar esta Accion");
-
         }
 
     }
-
     private void cambiarEstadoLecturas(List<Long> detLecturasPlanta, List<Long> detLecturasCamion, List<String> elementosSobrantes, boolean agregaElemento){
             List<LecturasDetalles> lecturasPlantaDetallesList,
                     lecturasCamionDetallesList;
@@ -396,7 +392,6 @@ public class RemitoBussiness {
                     lecturaCamion;
             lecturasPlantaDetallesList = lecturasDetallesRepository.findByIdIn(detLecturasPlanta);
             lecturasCamionDetallesList = lecturasDetallesRepository.findByIdIn(detLecturasCamion);
-
         lecturasPlantaDetallesList.stream().forEach(detLecturaPlanta -> {
             if (!elementosSobrantes.contains(detLecturaPlanta.getCodigoBarras()) || agregaElemento)
                 detLecturaPlanta.setEstado_id(Const.LECTURA_ESTADO_PROCESADA);
@@ -405,7 +400,6 @@ public class RemitoBussiness {
             if (!elementosSobrantes.contains(detLecturaCamion.getCodigoBarras()) || agregaElemento)
                 detLecturaCamion.setEstado_id(Const.LECTURA_ESTADO_PROCESADA);
         });
-
         lecturasDetallesRepository.save(lecturasPlantaDetallesList);
         lecturasDetallesRepository.save(lecturasCamionDetallesList);
         lecturaPlanta = lecturasRepository.findOne(lecturasPlantaDetallesList.stream().findFirst().get().getLectura_id());
@@ -414,10 +408,8 @@ public class RemitoBussiness {
             lecturaCamion.setEstado_id(Const.LECTURA_ESTADO_PROCESADA);
         if (lecturaPlanta.getLecturasDetallesList().stream().allMatch(detLecturaPlanta -> detLecturaPlanta.getEstado_id().equalsIgnoreCase(Const.LECTURA_ESTADO_PROCESADA)))
             lecturaPlanta.setEstado_id(Const.LECTURA_ESTADO_PROCESADA);
-
         lecturasRepository.save(lecturaPlanta);
         lecturasRepository.save(lecturaCamion);
-
     }
 
     private Date getFechaEntrega(Long fechaInMilliSeconds, String turno){
@@ -476,7 +468,7 @@ public class RemitoBussiness {
         String destinatario1 = "pedidos@basaargentina.com.ar" ;
         String destinatario = mail ;
         //Test  String destinatario = "sistemas@basaargentina.com.ar" ;
-        String asunto = "Ingreso Remito  0001-0000"+remito.getNumeroSinPrefijo() ;
+        String asunto = "Ingreso Remito  0001-0000"+remito.getNumeroSinPrefijo();
         SimpleDateFormat formateador = new SimpleDateFormat("dd/MM/yyyy");
 
             listAsunto.append("Cliente : " + descCliente.toUpperCase() + nuevalinea) ;
@@ -533,45 +525,38 @@ public class RemitoBussiness {
         // Esto es lo que va delante de @gmail.com en tu cuenta de correo. Es el
         // remitente tambiÃ©n.
         String remitente = "pedidos@basaargentina.com.ar"; // Para la direcciÃ³n nomcuenta@gmail.com
-        String clave = "Pedidos202101";
+        String clave = "BcOpedidos+1asa..";
         Properties props = System.getProperties();
         props.put("mail.smtp.host", "mail.basaargentina.com.ar"); // El servidor SMTP de Google
         props.put("mail.smtp.user", remitente);
         props.put("mail.smtp.clave", clave); // La clave de la cuenta
         props.put("mail.smtp.auth", "true"); // Usar autenticaciÃ³n mediante usuario y clave
-        props.put("mail.smtp.starttls.enable", "true"); // Para conectar de manera segura al servidor SMTP
-        //	props.put("mail.smtp.ssl.trust", "smtp.gmail.com"); // Fixed
-
-        props.put("mail.smtp.port", "366"); //
+      //  props.put("mail.smtp.starttls.enable", "true"); // Para conectar de manera segura al servidor SMTP
+        //props.put("mail.smtp.ssl.trust", "smtp.gmail.com"); // Fixed
+        props.put("mail.smtp.port", "26"); //
         // El puerto SMTP seguro de Google
 
         Session session = Session.getDefaultInstance(props);
         MimeMessage message = new MimeMessage(session);
-
         try {
 
             message.setFrom(new InternetAddress(remitente));
-
             message.addRecipients(Message.RecipientType.TO, destinatario);
             message.addRecipients(Message.RecipientType.TO, destinatario1);
             // varios de la misma manera
             message.setSubject(asunto);
             MimeMultipart multipart = new MimeMultipart("related");
-
             // first part (the html)
             BodyPart messageBodyPart = new MimeBodyPart();
             String htmlText = String.valueOf(cuerpo) +"<img src=\"cid:image\">";
             messageBodyPart.setContent(htmlText, "text/html");
             // add it
             multipart.addBodyPart(messageBodyPart);
-
             // second part (the image)
             messageBodyPart = new MimeBodyPart();
             DataSource fds = new FileDataSource("C:/reportes/firmaCorreo.png");
-
             messageBodyPart.setDataHandler(new DataHandler(fds));
             messageBodyPart.setHeader("Content-ID", "<image>");
-
             // add image to the multipart
             multipart.addBodyPart(messageBodyPart);
             // put everything together

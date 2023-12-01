@@ -135,12 +135,10 @@ public class OperacionesController {
             // Buscar todos los requerimientos segun Sucursal
             operaciones = operacionesRepository.findByFilters(filtro.getSucursal(), filtro.getTipoRequerimiento(), filtro.getEstado(), filtro.getCliente(), date, pageRequest);
         }
-
         operaciones.forEach(operacion -> {
-            if(operacion.getRequerimiento().getHojaRuta() == null){
+            if(operacion.getRequerimiento().getHojaRuta() == null) {
                 operacion.getRequerimiento().setHojaRuta(hojaRutaRepository.findHdrByNumero(hojaRutaRepository.findNroHdrByIdReq(operacion.getRequerimiento().getNumero())));
             }
-
             Set<RelacionOpEl> elementos = operacion
                     .getRelacionOpEl()
                     .stream()
@@ -148,7 +146,6 @@ public class OperacionesController {
                     .sorted(Comparator.comparing(RelacionOpEl::getElemento_id))
                     .collect(Collectors.toCollection(LinkedHashSet::new));
             operacion.setRelacionOpEl(elementos);
-
         });
 
         return operaciones;
@@ -160,20 +157,20 @@ public class OperacionesController {
      * @param principal
      * @return
      */
+
     @ResponseBody
     @RequestMapping(value = "/usuarios/current", method = RequestMethod.GET)
     public User getCurrentUser(@AuthenticationPrincipal Principal principal) throws Exception {
-
         if (principal == null)
         throw new Exception("Sesión expirada.");
         User user = new User();
         Users users = userRepository.findByUsername(principal.getName());
         user.setGrupos(users.getGrupos());
         user.setGruposRoles(users.getGruposRoles());
-        user.setUsername(users.getUsername());
+        user.setUsername(users
+                .getUsername());
         user.setId(users.getId());
         return user;
-
     }
 
     @ResponseBody
@@ -191,10 +188,10 @@ public class OperacionesController {
      * @param principal
      * @throws Exception
      */
+
     @ResponseBody
     @RequestMapping(value = "/operaciones/save_state", method = RequestMethod.POST)
     public void saveState(@RequestBody final String state, @AuthenticationPrincipal Principal principal) {
-
         Users users = userRepository.findByUsername(principal.getName());
         users.getPersonas().setObservaciones(state);
         userRepository.save(users);
@@ -210,16 +207,13 @@ public class OperacionesController {
     @ResponseBody
     @RequestMapping(value = "/operaciones/save_fecha", method = RequestMethod.POST)
     public void saveFecha(@RequestBody final Operaciones operacion, @AuthenticationPrincipal Principal principal) throws ParseException {
-
         Users users = userRepository.findByUsername(principal.getName());
         auditoriasRepository.save(AuditoriasHelper.generarAuditoria(operacion,users.getId()));
         SimpleDateFormat format = new SimpleDateFormat("dd/MM/yyyy");
         java.util.Date date = format.parse(operacion.getFechaStringEntrega());
         java.sql.Date sqlDate = new Date(date.getTime());
-
         operacion.setFechaEntrega(sqlDate);
         operacion.getRequerimiento().setFechaEntrega(sqlDate);
-
         requerimientoRepository.save(operacion.getRequerimiento());
         operacionesRepository.save(operacion);
     }
@@ -228,8 +222,6 @@ public class OperacionesController {
     @ResponseBody
     @RequestMapping(value = "/operaciones/controlar_remitos", method = RequestMethod.GET)
     public String getControlarRemitos(@AuthenticationPrincipal Principal principal) throws Exception {
-
-
         // Lists every operation with id #17
         List<Operaciones> listaOperaciones = operacionesRepository.findControlarRemitos();
         List<String> lecturasB = generarListas(lecturasRepository.findLectura(CAMION));
@@ -244,21 +236,17 @@ public class OperacionesController {
         List<String> lecturaABC = new ArrayList<>();
         String tipo;
         List<String> stackErrores = new ArrayList<>();
-
         JSONObject obj = new JSONObject();
 
         for (Iterator<Operaciones> it = listaOperaciones.iterator(); it.hasNext(); ) {
             Operaciones operacion = it.next();
-
             // gets every element from remitos found by idReq
             Long numRequerimiento = Long.parseLong(operacion.getRequerimiento().getNumero());
             List<Long> lecturasAl = remitosRepository.findElementosByReq("%" + numRequerimiento.toString());
-
             List<String> lecturasA = Lists.transform(lecturasAl, Functions.toStringFunction());
 
             if (operacion.getRequerimiento().getTipoRequerimiento().getTipoMovimiento().equals("ingreso")) {
                 tipo  = "1" ;
-
             } else tipo = SALIDA;
 
             // Match lists of elements, from remitos, truck lectures and Entry Lectures
@@ -266,7 +254,6 @@ public class OperacionesController {
             lecturaAC.addAll(lecturasC);
             lecturaCB.addAll(lecturasC);
             lecturaABC.addAll(lecturasC);
-
             //union between A and B
             lecturaAB.retainAll(lecturasB);
             //union between left in A and C
@@ -281,14 +268,12 @@ public class OperacionesController {
             lecturaAC.removeAll(lecturaABC);
             // left in BC
             lecturaCB.removeAll(lecturaABC);
-
             //left in A
             lecturasA.removeAll(lecturaAB);
             //left in A
             lecturasA.removeAll(lecturaAC);
             //left in A
             lecturasA.removeAll(lecturaABC);
-
             //left in B
             lecturasB.removeAll(lecturaAB);
             //left in B
@@ -326,7 +311,7 @@ public class OperacionesController {
                     obj.put(REQUERIMIENTO, operacion.getRequerimiento().getNumero());
                     obj.put(MENSAJE, ELEMENTOS + elementosRepository.findByElemId(lecturaAB.stream().map(Long::parseLong).collect(Collectors.toList())).toString() + " entregados");
                     stackErrores.add(obj.toString());
-                    operacion.setTipoOperacion_id(operacion.getTipoOperaciones().getTipoOperacionSiguiente_id() == null ? operacion.getTipoOperacion_id() : operacion.getTipoOperaciones().getTipoOperacionSiguiente_id().toString());
+    //                operacion.setTipoOperacion_id(operacion.getTipoOperaciones().getTipoOperacionSiguiente_id() == null ? operacion.getTipoOperacion_id() : operacion.getTipoOperaciones().getTipoOperacionSiguiente_id().toString());
 
                     if (!lecturasA.isEmpty()) {
                         obj.put(REQUERIMIENTO, operacion.getRequerimiento().getNumero());
@@ -338,11 +323,26 @@ public class OperacionesController {
                     obj.put(MENSAJE, ELEMENTOS + elementosRepository.findByElemId(lecturaAB.stream().map(Long::parseLong).collect(Collectors.toList())).toString() + " sin entrada");
                     stackErrores.add(obj.toString());
                 }
-            } else if (!lecturasA.isEmpty()) {
+       /*     } else if (!lecturasA.isEmpty()) {
                 obj.put(REQUERIMIENTO, operacion.getRequerimiento().getNumero());
                 obj.put(MENSAJE, ELEMENTOS + elementosRepository.findByElemId(lecturasA.stream().map(Long::parseLong).collect(Collectors.toList())).toString() + " Sin movimientos");
                 stackErrores.add(obj.toString());
+            }*/
+        } else if (!lecturasA.isEmpty()) {
+            obj.put(REQUERIMIENTO, operacion.getRequerimiento().getNumero());
+
+            List<String> elementosResult = new ArrayList<>();
+
+            for (int i = 0; i < lecturasA.size(); i += 300) {
+                List<String> batchIds = lecturasA.subList(i, Math.min(i + 300, lecturasA.size()));
+               List<Long> intList = new ArrayList<>();
+                for(String s : batchIds) intList.add(Long.parseLong(s));
+                elementosResult.addAll(elementosRepository.findByElemId(intList));
             }
+
+            obj.put(MENSAJE, ELEMENTOS + elementosResult.toString() + " Sin movimientos");
+            stackErrores.add(obj.toString());
+        }
             if (lecturasA.isEmpty() && lecturaAC.isEmpty() &&
                     (!tipo.equals("1") && tipo.equals(SALIDA) && lecturaABC.isEmpty()) || (!tipo.equals("1") && tipo.equals(ENTRADA) && lecturaAB.isEmpty())) {
                 operacion.setTipoOperacion_id(operacion.getTipoOperaciones().getTipoOperacionSiguiente_id() == null ? operacion.getTipoOperacion_id() : operacion.getTipoOperaciones().getTipoOperacionSiguiente_id().toString());
@@ -359,10 +359,13 @@ public class OperacionesController {
                 if (operacion.getRequerimiento().getRemito() != null) {
                     Remitos remito = operacion.getRequerimiento().getRemito();
                     remito.setEstado("Entregado");
+                    remito.setFechaEntrega(operacion.getFechaEntrega());
                     remitosRepository.save(remito);
                 }
+
                 ElementosLite elementos = new ElementosLite();
                 lecturaAB.addAll(lecturaABC);
+
                 for (String ele : lecturaAB) {
                     elementos.setId(Long.parseLong(ele));
                     List<Elementos> elementosContenidos = elementosRepository.findContenidos(Long.parseLong(ele));
@@ -378,7 +381,6 @@ public class OperacionesController {
                             operacion.getRequerimiento().getRemito().getNumRequerimiento(),
                             null
                     );
-
                     if (tipo.equals(SALIDA)) {
                         elementosBussiness.crearElementoHistorico(
                                 ele,
@@ -402,16 +404,17 @@ public class OperacionesController {
                                         null
                                 );
                                 c.setEstado("En Consulta S/C");
+                                if (operacion.getRequerimiento().getTipoRequerimiento_id().equals("23")){
+                                  c.setEstado("De Baja");
+                                }
                             });
                         }
-                        if (operacion.getRequerimiento().getTipoRequerimiento_id().equals("1")){
+                        if (operacion.getRequerimiento().getTipoRequerimiento_id().equals("1")||operacion.getRequerimiento().getTipoRequerimiento_id().equals("24")||operacion.getRequerimiento().getTipoRequerimiento_id().equals("9")||operacion.getRequerimiento().getTipoRequerimiento_id().equals("26")){
                             elementos.setEstado("En el Cliente");
                         }
                         if (operacion.getRequerimiento().getTipoRequerimiento_id().equals("23")){
                             elementos.setEstado("De Baja");
                         }
-
-
                     } else if (tipo.equals(ENTRADA)) {
                         elementosBussiness.crearElementoHistorico(
                                 ele,
@@ -427,27 +430,25 @@ public class OperacionesController {
                                         operacion.getRequerimiento().getRemito().getIngresoEgreso(),
                                         operacion.getClienteAsp_id(),
                                         operacion.getClienteEmp_id(),
-                                        operacion.getRequerimiento().getRemito().getDepositoOrigen_id(),
-                                        c.getId(),
+                                        operacion.getRequerimiento().getRemito().getDepositoOrigen_id(), c.getId(),
                                         operacion.getRequerimiento().getRemito_id(),
                                         currentUser.getId(),
                                         operacion.getRequerimiento().getRemito().getNumRequerimiento(),
                                         null
                                 );
+
                                 c.setEstado("En Guarda S/C");
+
                             });
                         }
                     }
                     elementosRepository.save(elementosContenidos);
                     elementosLiteRepository.save(elementos);
                 }
-
                 //setear concepto guarda y custodia, alta y ref y trasv. Listo
-
                 Integer[] idListaConceptos = {5, 16, 17};
                 if (tipo.equals(ENTRADA) && operacion.getRequerimiento().getTipoRequerimiento_id().equals("1"))
                     relacionReqConRepository.save(ConceptosHelper.setConcepto(operacion.getRequerimiento_id(), currentUser.getId(), lecturaAB.size(), idListaConceptos));
-
                 Set<RelacionOpEl> relacionOpElSet = operacion.getRelacionOpEl();
                 for (RelacionOpEl rel : relacionOpElSet) {
                     try {
@@ -493,7 +494,6 @@ public class OperacionesController {
 
     private List<String> generarListas(List<Lecturas> listEntrada) {
         List<String> listaSalida = new ArrayList<>();
-
         for (Lecturas listEntra : listEntrada) {
             if (listEntra.getRemito_id() != null){
                 try{
@@ -502,27 +502,21 @@ public class OperacionesController {
                         for (LecturasDetalles detallesEntr : listEntra.getLecturasDetallesList()) {
                             detallesEntr.setEstado_id("1");
                             listaSalida.add(detallesEntr.getElemento_id().toString());
-                        }
+                           }
                         lecturasRepository.save(listEntra);
                     }
                 }catch (Exception e){
-
                 }
             }else{
-
                 //Para registros anteriores al cambio que aún no poseen el id del remito
                 listEntra.setEstado_id("1");
                 for (LecturasDetalles detallesEntr : listEntra.getLecturasDetallesList()) {
-
                     detallesEntr.setEstado_id("1");
                     listaSalida.add(detallesEntr.getElemento_id().toString());
-
                 }
-
                 lecturasRepository.save(listEntra);
             }
         }
         return listaSalida;
     }
-
 }

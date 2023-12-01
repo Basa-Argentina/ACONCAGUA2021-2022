@@ -14,6 +14,7 @@ app.controller('controlarRemitosCtrl', function ($scope, $http, $mdDialog, $elem
         reporte.line(16, 32, 820, 32);
 
         //generates PDF report
+
         json.forEach(detalle => {
             posicion = count * 15;
             if(detalle.mensaje.match("entregados")===null) {
