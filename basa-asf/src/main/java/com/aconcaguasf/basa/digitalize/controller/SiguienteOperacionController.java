@@ -1,7 +1,6 @@
 package com.aconcaguasf.basa.digitalize.controller;
 
 import com.aconcaguasf.basa.digitalize.bussiness.ElementosBussiness;
-import com.aconcaguasf.basa.digitalize.bussiness.RemitoBussiness;
 import com.aconcaguasf.basa.digitalize.bussiness.RequerimientoBussiness;
 import com.aconcaguasf.basa.digitalize.config.Const;
 import com.aconcaguasf.basa.digitalize.dto.*;
@@ -770,20 +769,29 @@ public class SiguienteOperacionController {
     @PreAuthorize("hasAuthority('2')")
     @ResponseBody
     @RequestMapping(value = "/siguiente_operacion/finalizar/save", method = POST)
-    public void finalizar(@RequestBody Operaciones operacion, @AuthenticationPrincipal Principal principal) {
-        operacion.setUsuarioFinalizo_id(userRepository.findByUsername(principal.getName()).getId());
-        operacion.setOrigen_finalizado("Finalizacion manual POR BOTON FINALIZAR");
-        operacion.setTipoOperacion_id("48");
-        operacion.setEstado("Finalizado OK");
-        Requerimiento requerimiento = operacion.getRequerimiento();
-        requerimiento.setEstado("Finalizado OK");
-        requerimientoRepository.save(requerimiento);
+    public ResponseDTO finalizar(@RequestBody Operaciones operacion, @AuthenticationPrincipal Principal principal) {
+        Users currentUser = userRepository.findByUsername(principal.getName());
+        Long userJose = currentUser.getId();
 
-        for (RelacionOpEl rel : operacion.getRelacionOpEl()) {
-            if (rel.getEstado() != null && rel.getEstado().equals(PENDIENTE)) rel.setEstado("Procesado");
-            relacionOpElRepository.save(rel);
-        }
-        operacionesRepository.save(operacion);
+        if ( userJose == 60359) {
+            operacion.setUsuarioFinalizo_id(userRepository.findByUsername(principal.getName()).getId());
+            operacion.setOrigen_finalizado("Finalizacion manual POR BOTON FINALIZAR");
+            operacion.setTipoOperacion_id("48");
+            operacion.setEstado("Finalizado OK");
+            Requerimiento requerimiento = operacion.getRequerimiento();
+            requerimiento.setEstado("Finalizado OK");
+            requerimientoRepository.save(requerimiento);
+
+            for (RelacionOpEl rel : operacion.getRelacionOpEl()) {
+                if (rel.getEstado() != null && rel.getEstado().equals(PENDIENTE)) rel.setEstado("Procesado");
+                relacionOpElRepository.save(rel);
+            }
+            operacionesRepository.save(operacion);
+            return new ResponseDTO(Const.OK, "Requerimiento Finalizado OK");
+        }  else {
+        return new ResponseDTO(Const.ERR, "Error. No tiene permisos Para Realizar esta Accion");
+    }
+
     }
 
     @PreAuthorize("hasAuthority('2')")

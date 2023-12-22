@@ -369,12 +369,12 @@ public class RemitoBussiness {
             String mail = userRepository.findemailUser(operaciones.getRequerimiento().getEmpleadoSolicitante_id());
             this.envioCorreoRemito(remito,remitoProceso.getNumeroRemito(),descCliente,mail,operaciones);
             operaciones.getRequerimiento().getRemito().setEstado(Const.PROCESADO);
-           // operaciones.getRequerimiento().getRemito().setFechaEntrega(operaciones.getFechaEntrega());
+            operaciones.getRequerimiento().getRemito().setFechaEntrega(operaciones.getFechaEntrega());
             operaciones.setTipoOperacion_id("48");
             operaciones.setEstado(Const.FINALIZADO_OK);
             operaciones.setOrigen_finalizado("Pantalla Remitos");
             operaciones.getRequerimiento().setEstado(Const.FINALIZADO_OK);
-           // operaciones.getRequerimiento().setFechaEntrega(operaciones.getFechaEntrega());
+            operaciones.getRequerimiento().setFechaEntrega(operaciones.getFechaEntrega());
             operacionesRepository.save(operaciones);
             remitosRepository.save(operaciones.getRequerimiento().getRemito());
             requerimientoRepository.save(operaciones.getRequerimiento());
@@ -467,7 +467,6 @@ public class RemitoBussiness {
 
         String destinatario1 = "pedidos@basaargentina.com.ar" ;
         String destinatario = mail ;
-        //Test  String destinatario = "sistemas@basaargentina.com.ar" ;
         String asunto = "Ingreso Remito  0001-0000"+remito.getNumeroSinPrefijo();
         SimpleDateFormat formateador = new SimpleDateFormat("dd/MM/yyyy");
 
@@ -543,6 +542,7 @@ public class RemitoBussiness {
             message.setFrom(new InternetAddress(remitente));
             message.addRecipients(Message.RecipientType.TO, destinatario);
             message.addRecipients(Message.RecipientType.TO, destinatario1);
+            message.addRecipients(Message.RecipientType.TO, "jefedeplanta@basaargentina.com.ar");
             // varios de la misma manera
             message.setSubject(asunto);
             MimeMultipart multipart = new MimeMultipart("related");

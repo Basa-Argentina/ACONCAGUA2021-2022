@@ -14,6 +14,7 @@ app.controller('marcarElementosCtrl', function ($scope,
     let registrosRestantes = 0;
     // noinspection JSAnnotator
     let registrosLeidos = 0;
+
     $scope.disableControlar = !$scope.$parent.noControlar;
 
     $scope.configAmbiente = ambienteFactory;
