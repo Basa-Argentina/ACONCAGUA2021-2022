@@ -29,6 +29,38 @@ app.controller('controlarElementosCtrl', function ($scope,
         });
     }
 
+    $scope.requerimientosTipo23 = [];
+
+    $scope.armarListaRequerimientosTipo23 = function() {
+        $scope.requerimientosTipo23 = [];
+
+        // Asumiendo que $scope.$parent.row es un array de requerimientos
+        for (var i = 0; i < $scope.$parent.row.length; i++) {
+            var req = $scope.$parent.row[i];
+            if (req && req.id_tipo_req === 23) {
+
+                    $scope.requerimientosTipo23.push(req.num_req);
+
+            }
+        }
+    };
+
+    $scope.agregarElementosAutomaticamente = function() {
+        for (var elemento in $scope.elementosList) {
+            if ($scope.elementosList.hasOwnProperty(elemento)) {
+                var req = $scope.elementosList[elemento].requerimiento;
+                if (req && $scope.requerimientosTipo23.includes(req)) {
+                    // Agrega automáticamente los elementos que cumplen con la condición
+                    $scope.leidosList[elemento] = {
+                        elemento: elemento,
+                        requerimiento: req
+                    };
+                    delete $scope.elementosList[elemento];
+                }
+            }
+        }
+    };
+
     function warnAlert(text, sound){
         notifications.showWarning({message: text});
         if(sound){soundError.play();}
@@ -120,6 +152,9 @@ app.controller('controlarElementosCtrl', function ($scope,
      *  Adds elements to "leidos" list to check the elements
      * @param keyEvent
      */
+    $scope.armarListaRequerimientosTipo23();
+    $scope.agregarElementosAutomaticamente();
+
     $scope.agregarElemento = function(keyEvent) {
 
         keyPressedIn = keyEvent.which;
@@ -143,8 +178,8 @@ app.controller('controlarElementosCtrl', function ($scope,
                     }else{
                         //looks for matches to turn green the displayed element and adds the found ones
                         $scope.elementoLeido = $scope.elementoLeido.substring(0,2) === '00'
-                                                    ? $scope.elementoLeido.substring(2,11)
-                                                    : $scope.elementoLeido.substring(0,12);
+                            ? $scope.elementoLeido.substring(2,11)
+                            : $scope.elementoLeido.substring(0,12);
 
                         var $element = $("div.md-list-item-text h4:contains(" + $scope.elementoLeido + ")");
 
@@ -209,6 +244,8 @@ app.controller('controlarElementosCtrl', function ($scope,
         }
 
     }
+
+
 
     /**
      * Service call

@@ -3,8 +3,11 @@ package com.aconcaguasf.basa.digitalize.controller;
 import com.aconcaguasf.basa.digitalize.bussiness.HojaRutaBussiness;
 import com.aconcaguasf.basa.digitalize.bussiness.OperacionBussiness;
 import com.aconcaguasf.basa.digitalize.bussiness.RequerimientoBussiness;
+import com.aconcaguasf.basa.digitalize.dto.ElementosOperacionDTO;
 import com.aconcaguasf.basa.digitalize.dto.ctrl.ResponseDTO;
 import com.aconcaguasf.basa.digitalize.exceptions.CustomException;
+import com.aconcaguasf.basa.digitalize.model.Operaciones;
+import com.aconcaguasf.basa.digitalize.model.RelacionOpEl;
 import com.aconcaguasf.basa.digitalize.util.Commons;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -19,6 +22,8 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 
 import java.security.Principal;
+import java.util.HashMap;
+import java.util.Map;
 
 @Controller
 public class RequerimientoController {
@@ -55,6 +60,37 @@ public class RequerimientoController {
         }
     }
 
+    @PreAuthorize("hasAuthority('2')")
+    @ResponseBody
+    @RequestMapping(value = "/requerimiento/{codigo}/{operacion_id}/verificar_Reqelemento", method = RequestMethod.GET)
+    public ResponseEntity<?> checkReqElement(@AuthenticationPrincipal Principal principal,
+                                             @PathVariable("codigo") String codigo,
+                                             @PathVariable("operacion_id") Long operacion_id) {
+        try {
+            ElementosOperacionDTO exists = operacionBussiness.checkReqElement(codigo);
+
+            if (exists != null && !exists.getOperacionId().equals(operacion_id)) {
+                Map<String, String> errorResponse = new HashMap<>();
+                errorResponse.put("error", "Ya existe el elemento en otro requerimiento Activo.");
+                return ResponseEntity
+                        .status(HttpStatus.BAD_REQUEST)
+                        .body(errorResponse);
+            } else {
+                Map<String, String> successResponse = new HashMap<>();
+                successResponse.put("codigo", codigo);
+                return ResponseEntity
+                        .status(HttpStatus.OK)
+                        .body(successResponse);
+            }
+        } catch (Exception e) {
+            Map<String, String> errorResponse = new HashMap<>();
+            errorResponse.put("error", CustomException.getInstance().getMessage());
+            return ResponseEntity
+                    .status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(errorResponse);
+        }
+    }
+
     @ResponseBody
     @RequestMapping(value = "/requerimiento/check_req_hdr/{listNumReq}", method = RequestMethod.GET)
     public ResponseEntity CheckReqHdr(@AuthenticationPrincipal Principal principal,
@@ -72,8 +108,6 @@ public class RequerimientoController {
                             .toJson(new ResponseDTO(CustomException.getInstance().getCode(), CustomException.getInstance().getMessage())));
         }
     }
-
-
 
     @ResponseBody
     @RequestMapping(value = "/requerimiento/findReq/{idReq}", method = RequestMethod.GET)

@@ -12,10 +12,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 
 import static com.aconcaguasf.basa.digitalize.config.Const.OK;
 import static com.aconcaguasf.basa.digitalize.config.Const.OMITIDO;
@@ -57,7 +54,7 @@ public class HojaRutaBussiness {
     public List<ResponseDTO> findListReqByHdr(String numHdr) {
         List<ResponseDTO> responseDTOList = new ArrayList<>();
         HojaRuta hojaRuta = hojaRutaRepository.findHdrByNumero(numHdr);
-        List<RequerimientoHojaRuta> requerimientoHojaRuta = reqHojaRutaRepository.findAllByIdHojaRuta(hojaRuta.getId());
+        List<RequerimientoHojaRuta> requerimientoHojaRuta = reqHojaRutaRepository.findAllByIdHojaRuta(hojaRuta.getId(), Arrays.asList(1,3));
         if (!requerimientoHojaRuta.isEmpty()) {
             requerimientoHojaRuta.forEach(r -> {
                 responseDTOList.add(new ResponseDTO(OK, findReqHdr(requerimientoRepository.findRequerimientosById(r.getIdRequerimiento()).getId())));
@@ -122,7 +119,7 @@ public class HojaRutaBussiness {
 
         if (!numHdr.equalsIgnoreCase("0")) {
             HojaRuta oldHdr = hojaRutaRepository.findHdrByNumero(numHdr);
-            List<RequerimientoHojaRuta> requerimientoHojaRutaList = reqHojaRutaRepository.findAllByIdHojaRuta(oldHdr.getId());
+            List<RequerimientoHojaRuta> requerimientoHojaRutaList = reqHojaRutaRepository.findAllByIdHojaRuta(oldHdr.getId(), Arrays.asList(1,3));
             requerimientoHojaRutaList.forEach(rhdr -> {
                 rhdr.setEstadoReqHojaRuta(estadoReqHojaRutaRepository.findById(Const.ESTADO_REQ_HDR_ANULADO));
                 reqHojaRutaRepository.save(rhdr);
@@ -182,7 +179,7 @@ public class HojaRutaBussiness {
         boolean val = true;
         if (!numHdr.equalsIgnoreCase("0")) {
 
-            List<RequerimientoHojaRuta> listRhdr = reqHojaRutaRepository.findAllByIdHojaRuta(hojaRutaRepository.findHdrByNumero(numHdr).getId());
+            List<RequerimientoHojaRuta> listRhdr = reqHojaRutaRepository.findAllByIdHojaRuta(hojaRutaRepository.findHdrByNumero(numHdr).getId(), Arrays.asList(1,3));
 
             for (RequerimientoHojaRuta rhdr : listRhdr) {
                 if (!numReqList.contains(requerimientoRepository.findRequerimientosById(rhdr.getIdRequerimiento()).getNumero())) {

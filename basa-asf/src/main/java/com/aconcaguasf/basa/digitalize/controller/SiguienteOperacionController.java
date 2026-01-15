@@ -138,7 +138,6 @@ public class SiguienteOperacionController {
     public List<UsersxGrupo> usuariosPlanta(@AuthenticationPrincipal Principal principal) {
         return usuariosPlantaRepository.findByGroup(23);
     }
-
     /**
      * Seves usuario_asignado to current Operacion
      *
@@ -151,22 +150,18 @@ public class SiguienteOperacionController {
     @ResponseBody
     @RequestMapping(value = "/siguiente_operacion/asignar_tarea/save", method = POST)
     public void usuariosPlantaSave(@RequestBody BrokerUsuario brokerUsuario, @AuthenticationPrincipal Principal principal) throws Exception {
-
         UsersxGrupo user = brokerUsuario.getUser();
         Operaciones operacion = brokerUsuario.getOperacion();
         int tipo= 0;
         if (operacion.getRequerimiento().getTipoRequerimiento_id().equals("1")||operacion.getRequerimiento().getTipoRequerimiento_id().equals("24")||operacion.getRequerimiento().getTipoRequerimiento_id().equals("9")||operacion.getRequerimiento().getTipoRequerimiento_id().equals("26") ) {
-           if (operacion.getRequerimiento().getTipoRequerimiento_id().equals("26")){
-               tipo= 10;
-           }else {
-               tipo = 1;
-           }
+            if (operacion.getRequerimiento().getTipoRequerimiento_id().equals("26")){
+                tipo= 10;
+            }else {
+                tipo = 1;
+            }
             Users currentUser = userRepository.findByUsername(principal.getName());
-
             // Primero verifico que el usuario posea la cantidad necesaria de etiquetas a reservar para el requerimiento
-
             Integer cantidadElementosDisponibles = elementosRepository.getCantidadDisponible(tipo, operacion.getClienteAsp_id(), currentUser.getId());
-
             if (operacion.getCantidadPendientes() > cantidadElementosDisponibles)
                 throw new Exception("No posees la cantidad necesaria de etiquetas disponible.");
 
@@ -179,12 +174,13 @@ public class SiguienteOperacionController {
                 RelacionOpEl relacionOpEl = new RelacionOpEl();
                 relacionOpEl.setEstado(PENDIENTE);
                 relacionOpEl.setOperacion_id(operacion.getId().toString());
-                ele.setEstado(EN_TRANSITO);
+                if(operacion.getRequerimiento().getTipoRequerimiento().getId()!=8)
+                    ele.setEstado(EN_TRANSITO);
                 ele.setClienteEmp_id(operacion.getClienteEmp_id());
                 relacionOpEl.setElemento_id(ele.getId().toString());
                 relacionOpElList.add(relacionOpEl);
-                relacionOpElRepository.save(relacionOpElList);
             }
+            relacionOpElRepository.save(relacionOpElList);
             //Actualizar contenidos
             /*List<Elementos> elementosContenidos =  elementosRepository.findContenidos(elementosList.stream().map(Elementos::getId).collect(Collectors.toList()));
             elementosContenidos.forEach(c -> c.setEstado("En Planta S/C"));
@@ -210,11 +206,21 @@ public class SiguienteOperacionController {
     @ResponseBody
     @RequestMapping(value = "/siguiente_operacion/siguiente", method = POST)
     public void operacionesSiguiente(@RequestBody final List<Long> idOperacionActual, @AuthenticationPrincipal Principal principal) throws Exception {
-
         Users currentUser = userRepository.findByUsername(principal.getName());
         for (Long id : idOperacionActual) {
             Operaciones operaciones = operacionesRepository.findOne(id);
             operaciones.setTipoOperacion_id(operaciones.getTipoOperaciones().getTipoOperacionSiguiente_id() == null ? operaciones.getTipoOperacion_id() : operaciones.getTipoOperaciones().getTipoOperacionSiguiente_id().toString());
+
+
+            if (operaciones.getTipoOperaciones().getTipoOperacionSiguiente_id() == 18L && operaciones.getRequerimiento().getTipoRequerimiento().getId()==23L) {
+                Requerimiento requerimiento = operaciones.getRequerimiento();
+                Remitos remito = remitosRepository.findByNumeroSinPrefijo(requerimiento.getRemito().getNumeroSinPrefijo().toString());
+                String descCliente = operaciones.getClienteEmp().getPersonasJuridicas().getRazonSocial();
+                String mail = userRepository.findemailUser(operaciones.getRequerimiento().getEmpleadoSolicitante_id());
+                this.envioCorreoRemito(remito, descCliente, mail, operaciones);
+                operaciones.setTipoOperacion_id("18");
+            }
+
             if (operaciones.getTipoOperaciones().getTipoOperacionSiguiente_id() == 19 || operaciones.getTipoOperaciones().getTipoOperacionSiguiente_id() == 48) {
                 operaciones.setUsuarioFinalizo_id(currentUser.getId());
                 operaciones.setOrigen_finalizado("Finalizacion automatica ASF. Tipo Operacion anterior: " + operaciones.getTipoOperaciones().getTipoOperacionSiguiente_id());
@@ -223,27 +229,22 @@ public class SiguienteOperacionController {
                 Requerimiento requerimiento = operaciones.getRequerimiento();
                 requerimiento.setEstado(FINALIZADO_OK);
                 requerimientoRepository.save(requerimiento);
-                if (requerimiento.getTipoRequerimiento().getId()==23) {
-                   Remitos remito = remitosRepository.findByNumeroSinPrefijo(requerimiento.getRemito().getNumeroSinPrefijo().toString());
-                    String descCliente = operaciones.getClienteEmp().getPersonasJuridicas().getRazonSocial();
-                    String mail = userRepository.findemailUser(operaciones.getRequerimiento().getEmpleadoSolicitante_id());
-                    this.envioCorreoRemito(remito, descCliente, mail, operaciones);
-                }
+
                 for (RelacionOpEl rel : operaciones.getRelacionOpEl()) {
-                        if (rel.getEstado() != null && rel.getEstado().equals(PENDIENTE)) rel.setEstado("Procesado");
-                        relacionOpElRepository.save(rel);
-                        if (requerimiento.getTipoRequerimiento().getId()==23) {
-                            Elementos elem = elementosRepository.findByElementosIds1(Long.parseLong(rel.getElemento_id()));
-                            elem.setEstado("De Baja");
-                            elementosRepository.save(elem);
-                  }
+                    if (rel.getEstado() != null && rel.getEstado().equals(PENDIENTE)) rel.setEstado("Procesado");
+                    relacionOpElRepository.save(rel);
+                    if (requerimiento.getTipoRequerimiento().getId()==23) {
+                        Elementos elem = elementosRepository.findByElementosIds1(Long.parseLong(rel.getElemento_id()));
+                        elem.setEstado("De Baja");
+                        elementosRepository.save(elem);
+                    }
                 }
-          }
+            }
             //CF impresion de etiquetas para caja vacia, etiquetas y consulta digital
             List<String> tipos = asList("1", "8", "9");
             if (tipos.contains(operaciones.getRequerimiento().getTipoRequerimiento_id()))
 
-            relacionReqConRepository.save(ConceptosHelper.setConcepto(operaciones.getRequerimiento_id(), currentUser.getId(), operaciones.getCantidadPendientes(), 15));
+                relacionReqConRepository.save(ConceptosHelper.setConcepto(operaciones.getRequerimiento_id(), currentUser.getId(), operaciones.getCantidadPendientes(), 15));
             operacionesRepository.save(operaciones);
 
         }
@@ -253,23 +254,26 @@ public class SiguienteOperacionController {
     @ResponseBody
     @RequestMapping(value = "/siguiente_operacion/legajo/siguiente", method = POST)
 
-        public HashMap<String, String> legajosSiguiente(@RequestBody BrokerElementos brokerElementos, @AuthenticationPrincipal Principal principal) {
-            Operaciones operacion                   = brokerElementos.getOperacion();
-            List<String> elementosleidos            = brokerElementos.getElementosLeidos();
-            List<RelacionOpEl> relacionOpElList     = new ArrayList<>();
-            List<String> elementos                  = new ArrayList<>();
-            HashMap<String, String> elementos_error = new HashMap<String, String>();
-            Boolean operacion_error                 = false;
+    public HashMap<String, String> legajosSiguiente(@RequestBody BrokerElementos brokerElementos, @AuthenticationPrincipal Principal principal) {
+        Operaciones operacion                   = brokerElementos.getOperacion();
+        List<String> elementosleidos            = brokerElementos.getElementosLeidos();
+        List<RelacionOpEl> relacionOpElList     = new ArrayList<>();
+        List<String> elementos                  = new ArrayList<>();
+        HashMap<String, String> elementos_error = new HashMap<String, String>();
+        Boolean operacion_error                 = false;
+
         relacionOpElList.addAll(operacion.getRelacionOpEl());
+
         for (RelacionOpEl rel : relacionOpElList) {
             elementos.add(rel.getCodigoElemento().getCodigo());
         }
+
         Users user = userRepository.findByUsername(principal.getName());
         //CF carga de Legajos
         Integer[] idListaConceptos = {14};
         //Cf para Consulta Digital
-
         Requerimiento requerimiento = null;
+
         if (operacion.getRequerimiento().getTipoRequerimiento_id().equals("8")){
             idListaConceptos = new Integer[]{14, 16, 17};
         } else if (operacion.getRequerimiento().getTipoRequerimiento_id().equals("16")) {
@@ -291,7 +295,6 @@ public class SiguienteOperacionController {
         elementos.removeAll(elementosleidos);
 
         Integer cantidadPendientes = elementosleidos.size() + elementosNuevos.size();
-
         operacion.setCantidadOmitidos(elementos.size());
 
         for (RelacionOpEl rel : relacionOpElList) {
@@ -316,7 +319,7 @@ public class SiguienteOperacionController {
                     relacionOpEl.setOperacion_id(operacion.getId().toString());
                     relacionOpElRepository.save(relacionOpEl);
                     ElementosLite elementoLite = elementosLiteRepository.findOne(Long.parseLong(elementNotClient));
-                    elementoLite.setEstado(EN_TRANSITO);
+                    //   elementoLite.setEstado(EN_TRANSITO);
                     elementosLiteRepository.save(elementoLite);
                     elementosBussiness.crearElementoHistorico(eleNuevo, operacion.getClienteAsp_id(), operacion.getClienteEmp_id(),user.getId(), Const.ACCION_MS015ELE);
 
@@ -334,19 +337,16 @@ public class SiguienteOperacionController {
                 operacion.getRequerimiento().setCantidad(cantidadPendientes);
                 requerimientoRepository.save(operacion.getRequerimiento());
             }
-
             operacion.setCantidadPendientes(cantidadPendientes);
             operacionesRepository.save(operacion);
-
-
         }
-
         operacion.setTipoOperacion_id(operacion.getTipoOperaciones().getTipoOperacionSiguiente_id() == null ? operacion.getTipoOperacion_id() : operacion.getTipoOperaciones().getTipoOperacionSiguiente_id().toString());
 
         if (brokerElementos.getSiguienteRequerimiento_id() != null) {
             String idSigOper = tipoOperacionesRepository.findIdByTipoReq(brokerElementos.getSiguienteRequerimiento_id());
             operacion.setTipoOperacion_id(idSigOper);
         }
+
         operacionesRepository.save(operacion);
 
         /* Al ser Búsqueda documentación, se setea el nuevo id del tipo Requerimiento seleccionado en el front
@@ -355,12 +355,12 @@ public class SiguienteOperacionController {
             8 CONSULTA DIGITAL
         */
 
-        if (requerimiento instanceof Requerimiento){
+        if (requerimiento instanceof Requerimiento) {
             requerimientoRepository.save(requerimiento);
         }
 
-
         return elementos_error;
+
     }
 
     //servicio de prueba para remito
@@ -370,14 +370,12 @@ public class SiguienteOperacionController {
 
         Page<Remitos> remitos = remitosRepository.findAll(new PageRequest(0, 1,
                 new Sort(new Sort.Order(Sort.Direction.DESC, "id"))));
-
         return remitos.getContent().get(0).getNumeroSinPrefijo();
     }
 
     @ResponseBody
     @RequestMapping(value = "/siguiente_operacion/remitos/transportes", method = GET)
     public List<Transporte> transportes(@AuthenticationPrincipal Principal principal) {
-
         return transporteRepository.findAll();
     }
 
@@ -405,7 +403,7 @@ public class SiguienteOperacionController {
         remitoNuevo.setTipoComprobante_id((long) 13);
         remitoNuevo.setLetraComprobante("R");
 
-       // remitoNuevo.setNumeroSinPrefijo("00000000".substring(numeroSinPrefijoLong.toString().length()) + numeroSinPrefijoLong.toString());
+        // remitoNuevo.setNumeroSinPrefijo("00000000".substring(numeroSinPrefijoLong.toString().length()) + numeroSinPrefijoLong.toString());
         remitoNuevo.setNumeroSinPrefijo(numeroSinPrefijoLong.toString());
         //prefijo String de formato x.xx pasado a double luego a long para eliminar decimales inservibles
         Long prefijoLong = (long) Double.parseDouble(operaciones.getRequerimiento().getPrefijo());
@@ -429,15 +427,14 @@ public class SiguienteOperacionController {
         remitoNuevo.setSucursal_id(operaciones.getRequerimiento().getSucursal_id());
         remitoNuevo.setUsuario_id(operaciones.getUsuario_id());
         int maxLength = (operaciones.getRequerimiento().getEmpSolicitante().getPersonasFisicas().getNombreCompleto().length() < 49)
-                            ? operaciones.getRequerimiento().getEmpSolicitante().getPersonasFisicas().getNombreCompleto().length()
-                            : 49;
+                ? operaciones.getRequerimiento().getEmpSolicitante().getPersonasFisicas().getNombreCompleto().length()
+                : 49;
         remitoNuevo.setEmpleadoSolicitante(operaciones.getRequerimiento().getEmpSolicitante().getPersonasFisicas().getNombreCompleto().substring(0, maxLength));
         remitoNuevo.setFechaSolicitud(formatoFecha.format(operaciones.getFechaAlta())); // "dd/mm/yyyy"
         Long numReq = Long.parseLong(operaciones.getRequerimiento().getNumero());
         remitoNuevo.setNumRequerimiento("4: " + "0001" + " - " + ("00000000".substring(numReq.toString().length()) + numReq.toString()));
 
         String aviso = "";
-
         remitoNuevo = remitosRepository.save(remitoNuevo);
 
         for (RelacionOpEl el : operaciones.getRelacionOpEl()) {
@@ -452,9 +449,8 @@ public class SiguienteOperacionController {
                 }
             }
             if (elementosBussiness.esContenedor(Long.valueOf(el.getElemento_id()))) aviso="aviso" ;
-
         }
-         if (aviso.equals("aviso") && operaciones.getRequerimiento().getTipoRequerimiento().getId()==4) remitoNuevo.setAviso("ESTA CAJA CONTIENE CARGA INDIVIDUAL DE LEGAJOS AL SALIR EN CONSULTA, EL CLIENTE SE HACE RESPONSABLE DE LA MODIFICACION TOTAL O PARCIAL DEL CONTENIDO DE LA MISMA.");
+        if (aviso.equals("aviso") && operaciones.getRequerimiento().getTipoRequerimiento().getId()==4) remitoNuevo.setAviso("ESTA CAJA CONTIENE CARGA INDIVIDUAL DE LEGAJOS AL SALIR EN CONSULTA, EL CLIENTE SE HACE RESPONSABLE DE LA MODIFICACION TOTAL O PARCIAL DEL CONTENIDO DE LA MISMA.");
 
         remitosRepository.save(remitoNuevo);
         Requerimiento req = operaciones.getRequerimiento();
@@ -462,7 +458,6 @@ public class SiguienteOperacionController {
         req.setCantidad(operaciones.getCantidadPendientes());
         req.setFechaEntrega(operaciones.getFechaEntrega());
         requerimientoRepository.save(req);
-
         operaciones.setTipoOperacion_id(operaciones.getTipoOperaciones().getTipoOperacionSiguiente_id() == null ? operaciones.getTipoOperacion_id() : operaciones.getTipoOperaciones().getTipoOperacionSiguiente_id().toString());
         operacionesRepository.save(operaciones);
 
@@ -512,7 +507,7 @@ public class SiguienteOperacionController {
             op.setTipoOperacion_id("48");
             op.setEstado(FINALIZADO_OK);
             Requerimiento requerimiento = op.getRequerimiento();
-            requerimiento.setFechaEntrega(op.getFechaEntrega());
+           // requerimiento.setFechaEntrega(op.getFechaEntrega());
             requerimiento.setEstado(FINALIZADO_ASP);
             requerimientoRepository.save(requerimiento);
         }
@@ -545,8 +540,7 @@ public class SiguienteOperacionController {
         Integer pendientes = operacion.getCantidadPendientes();
         Integer cantidad = broker.getCantidad();
         Users user = userRepository.findByUsername(principal.getName());
-            relacionReqConRepository.save(ConceptosHelper.setConcepto(operacion.getRequerimiento_id(), user.getId(), cantidad, 9));
-
+        relacionReqConRepository.save(ConceptosHelper.setConcepto(operacion.getRequerimiento_id(), user.getId(), cantidad, 9));
         operacion.setCantidadPendientes(pendientes);
         requerimiento.setCantidad(broker.getCantidad());
         requerimientoRepository.save(requerimiento);
@@ -653,15 +647,15 @@ public class SiguienteOperacionController {
                 elementosUpdate.add(ele);
                 elementosUpdate.add(clonElemento);
             }
-            if (!operacion.getRequerimiento().getTipoRequerimiento_id().equals("10")) {
+            if (!operacion.getRequerimiento().getTipoRequerimiento_id().equals("10")
+                    && !operacion.getRequerimiento().getTipoRequerimiento_id().equals("8")) {
+
                 if (ele.getEstado() != OMITIDO){
                     ElementosLite elemento = new ElementosLite();
                     elemento.setId(Long.parseLong(ele.getElemento_id()));
                     elemento.setEstado(EN_TRANSITO);
                     elementosLiteRepository.save(elemento);
-
                     elementosBussiness.crearElementoHistorico(ele.getCodigoElemento().getCodigo(),operacion.getClienteAsp_id(),operacion.getClienteEmp_id(),currentUser.getId(),Const.ACCION_MS015ELE);
-
                     List<Elementos> elementosContenidos = elementosRepository.findContenidos(Long.parseLong(ele.getElemento_id()));
                     if (!elementosContenidos.isEmpty()) {
                         elementosContenidos.forEach(c -> {
@@ -715,9 +709,12 @@ public class SiguienteOperacionController {
                     relacionOpEl.setOperacion_id(operacion.getId().toString());
                     relacionOpElRepository.save(relacionOpEl);
 
-                    ElementosLite elementoLite = elementosLiteRepository.findOne(Long.parseLong(elemento_id));
-                    elementoLite.setEstado(EN_TRANSITO);
-                    elementosLiteRepository.save(elementoLite);
+                    // Solo actualiza el estado si NO es tipo 8
+                    if (!operacion.getRequerimiento().getTipoRequerimiento_id().equals("8")) {
+                        ElementosLite elementoLite = elementosLiteRepository.findOne(Long.parseLong(elemento_id));
+                        elementoLite.setEstado(EN_TRANSITO);
+                        elementosLiteRepository.save(elementoLite);
+                    }
 
                     elementosBussiness.crearElementoHistorico(eleNuevo,operacion.getClienteAsp_id(),operacion.getClienteEmp_id(),currentUser.getId(),Const.ACCION_MS015ELE);
                 } else {
@@ -772,8 +769,7 @@ public class SiguienteOperacionController {
     public ResponseDTO finalizar(@RequestBody Operaciones operacion, @AuthenticationPrincipal Principal principal) {
         Users currentUser = userRepository.findByUsername(principal.getName());
         Long userJose = currentUser.getId();
-
-        if ( userJose == 60359) {
+        if ( userJose == 60595) {
             operacion.setUsuarioFinalizo_id(userRepository.findByUsername(principal.getName()).getId());
             operacion.setOrigen_finalizado("Finalizacion manual POR BOTON FINALIZAR");
             operacion.setTipoOperacion_id("48");
@@ -781,7 +777,6 @@ public class SiguienteOperacionController {
             Requerimiento requerimiento = operacion.getRequerimiento();
             requerimiento.setEstado("Finalizado OK");
             requerimientoRepository.save(requerimiento);
-
             for (RelacionOpEl rel : operacion.getRelacionOpEl()) {
                 if (rel.getEstado() != null && rel.getEstado().equals(PENDIENTE)) rel.setEstado("Procesado");
                 relacionOpElRepository.save(rel);
@@ -789,9 +784,33 @@ public class SiguienteOperacionController {
             operacionesRepository.save(operacion);
             return new ResponseDTO(Const.OK, "Requerimiento Finalizado OK");
         }  else {
-        return new ResponseDTO(Const.ERR, "Error. No tiene permisos Para Realizar esta Accion");
+            return new ResponseDTO(Const.ERR, "Error. No tiene permisos Para Realizar esta Accion");
+        }
     }
 
+    @PreAuthorize("hasAuthority('2')")
+    @ResponseBody
+    @RequestMapping(value = "/siguiente_operacion/finalizar/saveError", method = POST)
+    public ResponseDTO finalizarError(@RequestBody Operaciones operacion, @AuthenticationPrincipal Principal principal) {
+        Users currentUser = userRepository.findByUsername(principal.getName());
+        Long userJose = currentUser.getId();
+        if ( userJose == 60595) {
+            operacion.setUsuarioFinalizo_id(userRepository.findByUsername(principal.getName()).getId());
+            operacion.setOrigen_finalizado("Finalizacion manual POR BOTON FINALIZAR");
+            operacion.setTipoOperacion_id("48");
+            operacion.setEstado("Finalizado ERROR");
+            Requerimiento requerimiento = operacion.getRequerimiento();
+            requerimiento.setEstado("Finalizado ERROR");
+            requerimientoRepository.save(requerimiento);
+            for (RelacionOpEl rel : operacion.getRelacionOpEl()) {
+                if (rel.getEstado() != null && rel.getEstado().equals(PENDIENTE)) rel.setEstado("Procesado");
+                relacionOpElRepository.save(rel);
+            }
+            operacionesRepository.save(operacion);
+            return new ResponseDTO(Const.OK, "Requerimiento Finalizado ERROR");
+        }  else {
+            return new ResponseDTO(Const.ERR, "Error. No tiene permisos Para Realizar esta Accion");
+        }
     }
 
     @PreAuthorize("hasAuthority('2')")
@@ -815,22 +834,22 @@ public class SiguienteOperacionController {
     @ResponseBody
     @RequestMapping(value = "/siguiente_operacion/verificar_digitales", method = POST)
     public String verificarDigitales(@RequestBody Operaciones operacion, @AuthenticationPrincipal Principal principal) {
-       if (operacion.getTipoOperaciones().getId() == 78) {
-           operacion.setUsuarioFinalizo_id(userRepository.findByUsername(principal.getName()).getId());
-           operacion.setOrigen_finalizado("Finalización Correo enviado");
-           operacion.setEstado(FINALIZADO_OK);
-           operacion.setTipoOperacion_id(operacion.getTipoOperaciones().getTipoOperacionSiguiente_id() == null ? operacion.getTipoOperacion_id() : operacion.getTipoOperaciones().getTipoOperacionSiguiente_id().toString());
-           Requerimiento requerimiento = operacion.getRequerimiento();
-           requerimiento.setEstado(FINALIZADO_OK);
-           requerimientoRepository.save(requerimiento);
-           operacionesRepository.save(operacion);
-           JSONObject obj = new JSONObject();
-           return obj.put(MENSAJE, "Requerimiento Finalizado").toString();
-       } else{
+        if (operacion.getTipoOperaciones().getId() == 78) {
+            operacion.setUsuarioFinalizo_id(userRepository.findByUsername(principal.getName()).getId());
+            operacion.setOrigen_finalizado("Finalización Correo enviado");
+            operacion.setEstado(FINALIZADO_OK);
+            operacion.setTipoOperacion_id(operacion.getTipoOperaciones().getTipoOperacionSiguiente_id() == null ? operacion.getTipoOperacion_id() : operacion.getTipoOperaciones().getTipoOperacionSiguiente_id().toString());
+            Requerimiento requerimiento = operacion.getRequerimiento();
+            requerimiento.setEstado(FINALIZADO_OK);
+            requerimientoRepository.save(requerimiento);
+            operacionesRepository.save(operacion);
+            JSONObject obj = new JSONObject();
+            return obj.put(MENSAJE, "Requerimiento Finalizado").toString();
+        } else{
             JSONObject obj = new JSONObject();
             return obj.put(MENSAJE, "Aguarde, los Elementos se Encuentran en  Proceso de Digitalizacion").toString();
-       }
-       }
+        }
+    }
 
     @PreAuthorize("hasAuthority('2')")
     @ResponseBody
@@ -879,15 +898,18 @@ public class SiguienteOperacionController {
 
     private void envioCorreoRemito(Remitos remito , String descCliente,String mail,Operaciones operaciones) throws Exception {
 
-     //   List<Movimientos> listaMovimientos = new ArrayList<>();
-      //  listaMovimientos = movimientosRepository.findByRemito_id(remito.getId());
+        //   List<Movimientos> listaMovimientos = new ArrayList<>();
+        //  listaMovimientos = movimientosRepository.findByRemito_id(remito.getId());
         List<RelacionOpEl> listaMovimientos = new ArrayList<>();
         listaMovimientos = relacionOpElRepository.findByOperacion_id(operaciones.getId().toString());
+
         List<String>listSum = new ArrayList();
         List<String>listSum1 = new ArrayList();
+
         StringBuilder listAsunto = new StringBuilder();
         StringBuilder listAsunto1 = new StringBuilder();
         StringBuilder listAsunto2 = new StringBuilder();
+
         String nuevalinea = "<br>";
         String tipoELem = "cajas" ;
         String espacio = "&nbsp;&nbsp;";
@@ -895,29 +917,27 @@ public class SiguienteOperacionController {
 
         String destinatario1 = "pedidos@basaargentina.com.ar" ;
         String destinatario = mail ;
-        //Test  String destinatario = "sistemas@basaargentina.com.ar" ;
+        //TEST String destinatarioTest = "sistemas@basaargentina.com.ar" ;
         String asunto = "Ingreso Remito  0001-0000"+remito.getNumeroSinPrefijo() ;
-        SimpleDateFormat formateador = new SimpleDateFormat("dd/MM/yyyy");
-
+        SimpleDateFormat formateador = new SimpleDateFormat("dd/MM/yyyy") ;
+        Date current = new Date();
         listAsunto.append("Cliente : " + descCliente.toUpperCase() + nuevalinea) ;
-        listAsunto.append("Estimado/a  " + remito.getEmpleadoSolicitante().toUpperCase() + nuevalinea);
-        if(operaciones.getRequerimiento().getTipoRequerimiento().equals("22")) {
-            listAsunto.append("Por intermedio del presente le informamos la baja de legajos de la fecha " + formateador.format(remito.getFechaEntrega()) + nuevalinea);
-        } else {
-            listAsunto.append("Por intermedio del presente le informamos la baja de elementos de la fecha " + formateador.format(remito.getFechaEntrega()) + nuevalinea);
-        }
+        listAsunto.append("Estimado/a  " + remito.getEmpleadoSolicitante().toUpperCase() + nuevalinea) ;
+        listAsunto.append("Por intermedio del presente le informamos la baja definitiva de elementos de la fecha " + formateador.format(current) + nuevalinea);
         listAsunto.append(nuevalinea);
 
         listaMovimientos.stream().forEach(movimiento -> {
             String elem = elementosRepository.findByIdString(Long.parseLong(movimiento.getElemento_id()));
-                listAsunto1.append("- " + elem + espacio + "<b>De Baja</b> " + nuevalinea);
-                listSum.add(elem);
+            listAsunto1.append("- " + elem + espacio + "<b>De Baja Definitiva</b> " + nuevalinea);
+            listSum.add(elem);
         });
+
         if (!listSum.isEmpty()) {
             listAsunto.append(listAsunto1 + nuevalinea);
             listAsunto.append("En Total : " + listSum.size() + nuevalinea);
             listAsunto.append(nuevalinea);
         }
+
         if (!listSum1.isEmpty()) {
             listAsunto.append(listAsunto2 + nuevalinea);
             listAsunto.append("En Total : " + listSum1.size() + nuevalinea);
@@ -931,24 +951,29 @@ public class SiguienteOperacionController {
     }
 
     private static void enviarConGMail(String destinatario, String asunto, StringBuilder cuerpo ,String destinatario1) throws Exception {
+
         // Esto es lo que va delante de @gmail.com en tu cuenta de correo. Es el
-        // remitente tambiÃ©n.
+        // remitente tambien.
+
         String remitente = "pedidos@basaargentina.com.ar"; // Para la direcciÃ³n nomcuenta@gmail.com
         String clave = "BcOpedidos+1asa..";
         Properties props = System.getProperties();
         props.put("mail.smtp.host", "mail.basaargentina.com.ar"); // El servidor SMTP de Google
         props.put("mail.smtp.user", remitente);
         props.put("mail.smtp.clave", clave); // La clave de la cuenta
-        props.put("mail.smtp.auth", "true"); // Usar autenticaciÃ³n mediante usuario y clave
-        //  props.put("mail.smtp.starttls.enable", "true"); // Para conectar de manera segura al servidor SMTP
-        //props.put("mail.smtp.ssl.trust", "smtp.gmail.com"); // Fixed
+        props.put("mail.smtp.auth", "true"); // Usar autenticacion mediante usuario y clave
+
+        // props.put("mail.smtp.starttls.enable", "true"); // Para conectar de manera segura al servidor SMTP
+        // props.put("mail.smtp.ssl.trust", "smtp.gmail.com"); // Fixed
 
         props.put("mail.smtp.port", "26"); //
         // El puerto SMTP seguro de Google
         Session session = Session.getDefaultInstance(props);
         MimeMessage message = new MimeMessage(session);
+
         try {
             message.setFrom(new InternetAddress(remitente));
+            message.addRecipients(Message.RecipientType.TO, "pedidos@basaargentina.com.ar");
             message.addRecipients(Message.RecipientType.TO, "jefedeplanta@basaargentina.com.ar");
             message.addRecipients(Message.RecipientType.TO, destinatario);
             // varios de la misma manera
@@ -960,17 +985,13 @@ public class SiguienteOperacionController {
             messageBodyPart.setContent(htmlText, "text/html");
             // add it
             multipart.addBodyPart(messageBodyPart);
-
             // second part (the image)
             messageBodyPart = new MimeBodyPart();
             DataSource fds = new FileDataSource("C:/reportes/firmaCorreo.png");
-
             messageBodyPart.setDataHandler(new DataHandler(fds));
             messageBodyPart.setHeader("Content-ID", "<image>");
-
             multipart.addBodyPart(messageBodyPart);
             message.setContent(multipart ,"text/html");
-
             Transport transport = session.getTransport("smtp");
             transport.connect("mail.basaargentina.com.ar", remitente, clave);
             transport.sendMessage(message, message.getAllRecipients());

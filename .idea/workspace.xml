@@ -1,0 +1,922 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ChangeListManager">
+    <list default="true" id="f66b3fdc-833b-4fd3-93cf-dd0a64c3cad5" name="Default Changelist" comment="">
+      <change afterPath="$PROJECT_DIR$/basa-asf/src/main/java/com/aconcaguasf/basa/digitalize/dto/ElementosOperacionDTO.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/basa-asf/src/main/java/com/aconcaguasf/basa/digitalize/service/ElementosOperacionProjection.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/basa-asf/src/main/resources/static/img/Enviar Correo.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/.idea/artifacts/basa_war_exploded.xml" beforeDir="false" afterPath="$PROJECT_DIR$/basa-asf/.idea/artifacts/basa_war_exploded.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/.idea/libraries/Maven__com_ibm_icu_icu4j_57_1.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/.idea/libraries/Maven__com_lowagie_itext_2_1_7_js6.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/.idea/libraries/Maven__net_sf_jasperreports_jasperreports_6_7_0.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/.idea/libraries/Maven__org_apache_commons_commons_lang3_3_3_1.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/.idea/libraries/Maven__org_bouncycastle_bcprov_jdk15on_1_52.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/.idea/libraries/Maven__org_codehaus_castor_castor_core_1_3_3.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/.idea/libraries/Maven__org_codehaus_castor_castor_xml_1_3_3.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/.idea/libraries/Maven__org_eclipse_jdt_core_compiler_ecj_4_4_2.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/.idea/libraries/Maven__stax_stax_1_2_0.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/basa.iml" beforeDir="false" afterPath="$PROJECT_DIR$/basa-asf/basa.iml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/basa-asf/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/src/main/java/com/aconcaguasf/basa/digitalize/bussiness/FiltersBussiness.java" beforeDir="false" afterPath="$PROJECT_DIR$/basa-asf/src/main/java/com/aconcaguasf/basa/digitalize/bussiness/FiltersBussiness.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/src/main/java/com/aconcaguasf/basa/digitalize/bussiness/HojaRutaBussiness.java" beforeDir="false" afterPath="$PROJECT_DIR$/basa-asf/src/main/java/com/aconcaguasf/basa/digitalize/bussiness/HojaRutaBussiness.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/src/main/java/com/aconcaguasf/basa/digitalize/bussiness/OperacionBussiness.java" beforeDir="false" afterPath="$PROJECT_DIR$/basa-asf/src/main/java/com/aconcaguasf/basa/digitalize/bussiness/OperacionBussiness.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/src/main/java/com/aconcaguasf/basa/digitalize/bussiness/RemitoBussiness.java" beforeDir="false" afterPath="$PROJECT_DIR$/basa-asf/src/main/java/com/aconcaguasf/basa/digitalize/bussiness/RemitoBussiness.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/src/main/java/com/aconcaguasf/basa/digitalize/bussiness/RequerimientoBussiness.java" beforeDir="false" afterPath="$PROJECT_DIR$/basa-asf/src/main/java/com/aconcaguasf/basa/digitalize/bussiness/RequerimientoBussiness.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/src/main/java/com/aconcaguasf/basa/digitalize/config/Const.java" beforeDir="false" afterPath="$PROJECT_DIR$/basa-asf/src/main/java/com/aconcaguasf/basa/digitalize/config/Const.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/src/main/java/com/aconcaguasf/basa/digitalize/controller/OperacionesController.java" beforeDir="false" afterPath="$PROJECT_DIR$/basa-asf/src/main/java/com/aconcaguasf/basa/digitalize/controller/OperacionesController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/src/main/java/com/aconcaguasf/basa/digitalize/controller/RequerimientoController.java" beforeDir="false" afterPath="$PROJECT_DIR$/basa-asf/src/main/java/com/aconcaguasf/basa/digitalize/controller/RequerimientoController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/src/main/java/com/aconcaguasf/basa/digitalize/controller/SiguienteOperacionController.java" beforeDir="false" afterPath="$PROJECT_DIR$/basa-asf/src/main/java/com/aconcaguasf/basa/digitalize/controller/SiguienteOperacionController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/src/main/java/com/aconcaguasf/basa/digitalize/model/Elementos.java" beforeDir="false" afterPath="$PROJECT_DIR$/basa-asf/src/main/java/com/aconcaguasf/basa/digitalize/model/Elementos.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/src/main/java/com/aconcaguasf/basa/digitalize/model/ElementosLite.java" beforeDir="false" afterPath="$PROJECT_DIR$/basa-asf/src/main/java/com/aconcaguasf/basa/digitalize/model/ElementosLite.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/src/main/java/com/aconcaguasf/basa/digitalize/model/Referencia.java" beforeDir="false" afterPath="$PROJECT_DIR$/basa-asf/src/main/java/com/aconcaguasf/basa/digitalize/model/Referencia.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/src/main/java/com/aconcaguasf/basa/digitalize/repository/ElementosRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/basa-asf/src/main/java/com/aconcaguasf/basa/digitalize/repository/ElementosRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/src/main/java/com/aconcaguasf/basa/digitalize/repository/OperacionesRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/basa-asf/src/main/java/com/aconcaguasf/basa/digitalize/repository/OperacionesRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/src/main/java/com/aconcaguasf/basa/digitalize/repository/RemitosRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/basa-asf/src/main/java/com/aconcaguasf/basa/digitalize/repository/RemitosRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/src/main/java/com/aconcaguasf/basa/digitalize/repository/ReqHojaRutaRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/basa-asf/src/main/java/com/aconcaguasf/basa/digitalize/repository/ReqHojaRutaRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/src/main/resources/application-dev.properties" beforeDir="false" afterPath="$PROJECT_DIR$/basa-asf/src/main/resources/application-dev.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/basa-asf/src/main/resources/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/src/main/resources/static/js/app.js" beforeDir="false" afterPath="$PROJECT_DIR$/basa-asf/src/main/resources/static/js/app.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/src/main/resources/static/js/controlar_elementos.js" beforeDir="false" afterPath="$PROJECT_DIR$/basa-asf/src/main/resources/static/js/controlar_elementos.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/src/main/resources/static/js/controlar_remitos.js" beforeDir="false" afterPath="$PROJECT_DIR$/basa-asf/src/main/resources/static/js/controlar_remitos.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/src/main/resources/static/js/form_print.js" beforeDir="false" afterPath="$PROJECT_DIR$/basa-asf/src/main/resources/static/js/form_print.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/src/main/resources/static/js/hoja_ruta.js" beforeDir="false" afterPath="$PROJECT_DIR$/basa-asf/src/main/resources/static/js/hoja_ruta.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/src/main/resources/static/js/marcar_elementos.js" beforeDir="false" afterPath="$PROJECT_DIR$/basa-asf/src/main/resources/static/js/marcar_elementos.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/src/main/resources/templates/controlar_elementos.html" beforeDir="false" afterPath="$PROJECT_DIR$/basa-asf/src/main/resources/templates/controlar_elementos.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0-classes.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0.war" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0.war.original" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/Reportes/Imagen/InformesOperacion.jrxml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/Reportes/Imagen/LogoBasa.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/Reportes/Imagen/LogoCustodia.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/Reportes/Imagen/reporteRemitoCabecera.jrxml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/Reportes/InformesOperacion.jrxml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/Reportes/Remitos/InformesOperacion.jasper" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/Reportes/Remitos/InformesOperacion.jrxml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/Reportes/Remitos/LogoBasa.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/Reportes/Remitos/LogoCustodia.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/Reportes/Remitos/reporteRemitoCabecera.jasper" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/Reportes/Remitos/reporteRemitoCabecera.jrxml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/Reportes/Remitos/subReporteCajasVaciasDetalle.jasper" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/Reportes/Remitos/subReporteCajasVaciasDetalle.jrxml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/Reportes/Remitos/subReporteRemitoContenedor.jasper" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/Reportes/Remitos/subReporteRemitoContenedor.jrxml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/Reportes/Remitos/subReporteRemitoContenido.jasper" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/Reportes/Remitos/subReporteRemitoContenido.jrxml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/Reportes/firmaCorreo.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/application-dev.properties" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/application.properties" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/Application.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/bussiness/ElementosBussiness.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/bussiness/FiltersBussiness.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/bussiness/HojaRutaBussiness.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/bussiness/MovimientosBussiness.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/bussiness/OperacionBussiness.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/bussiness/RemitoBussiness.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/bussiness/RequerimientoBussiness.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/config/Const.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/config/MvcConfig.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/config/WebSecurityConfig$SecurityConfig.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/config/WebSecurityConfig.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/controller/ConceptosController.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/controller/ElementosController.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/controller/FiltersController.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/controller/HojaRutaController.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/controller/MensajesController.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/controller/OperacionesController.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/controller/RemitoController.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/controller/ReportesController.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/controller/RequerimientoController.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/controller/SiguienteOperacionController.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/dto/BrokerCantidad.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/dto/BrokerConsultaDigital.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/dto/BrokerElementos.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/dto/BrokerHdR.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/dto/BrokerModificarReq.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/dto/BrokerOperaciones.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/dto/BrokerPrecintos.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/dto/BrokerRemitos.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/dto/BrokerRequerimientos.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/dto/BrokerUsuario.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/dto/ConceptosFilter.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/dto/ElementosWrapper.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/dto/Filter.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/dto/OperacionesFilter.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/dto/OperacionesWrapper.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/dto/ctrl/ClienteEmpDTO.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/dto/ctrl/ElementosDTO.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/dto/ctrl/HojaRutaDTO.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/dto/ctrl/NewHdrDTO.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/dto/ctrl/RemitoProcesoDTO$ElementoRemito.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/dto/ctrl/RemitoProcesoDTO.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/dto/ctrl/ReportDTO.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/dto/ctrl/ReqControlarElementoDTO.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/dto/ctrl/ReqControlarRemitosDTO.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/dto/ctrl/RequerimientoHdrDTO.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/dto/ctrl/ResponseDTO.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/dto/reporte/HojaRutaReporte.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/dto/reporte/OperacionElementoReporte.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/dto/reporte/RequerimientoReporte.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/exceptions/CustomException.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/model/Accion.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/model/Auditoria.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/model/ClienteEmp.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/model/ClienteEmpleados.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/model/ClientesAsp.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/model/ClientesDirecciones.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/model/CodigoContenedor.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/model/CodigoElemento.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/model/ConceptosFacturables.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/model/ConfigReport.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/model/ConfigReportParam.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/model/Depositos.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/model/Direcciones.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/model/ElementoHistorico.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/model/Elementos.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/model/ElementosLite.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/model/Empresas.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/model/EstadoElementoHojaRuta.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/model/EstadoHojaRuta.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/model/EstadoReqHojaRuta.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/model/Estanterias.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/model/HdRxOperacion.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/model/HojaRuta.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/model/HojaRutaLite.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/model/IdReqHdr.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/model/Lecturas.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/model/LecturasDetalles.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/model/Localidades.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/model/Mensajes.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/model/Modulos.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/model/MovimientoRemito.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/model/Movimientos.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/model/Nombres.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/model/Operaciones.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/model/Personas.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/model/PersonasFisicas.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/model/PersonasJuridicas.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/model/Posiciones.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/model/Provincias.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/model/Referencia.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/model/RelacionOpEl.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/model/RelacionReqConF.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/model/Remitos.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/model/RemitosDetalle.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/model/ReqRef.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/model/Requerimiento.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/model/RequerimientoHojaRuta.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/model/RequerimientoLite.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/model/RolesGrupo.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/model/Series.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/model/Sucursales.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/model/TipoElemento.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/model/TipoOperaciones.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/model/TipoRequerimiento.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/model/Transporte.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/model/User.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/model/Users.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/model/UsersxGrupo.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/model/UsuariosPlanta.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/repository/AccionRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/repository/AuditoriasRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/repository/ClienteEmpRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/repository/ClientesAspRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/repository/ClientesDireccionesRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/repository/ConceptosFacturablesRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/repository/ConfigReportParamRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/repository/ConfigReportRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/repository/DepositosRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/repository/DireccionesRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/repository/ElementoHistoricoRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/repository/ElementosLiteRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/repository/ElementosRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/repository/EstadoElementoHojaRutaRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/repository/EstadoHojaRutaRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/repository/EstadoReqHojaRutaRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/repository/HdRxOperacionRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/repository/HojaRutaRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/repository/LecturasDetallesRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/repository/LecturasRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/repository/MensajesRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/repository/MovimientoRemitoRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/repository/MovimientosRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/repository/OperacionesRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/repository/PersonasFisicasRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/repository/PersonasJuridicasRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/repository/PersonasRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/repository/RelacionOpElRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/repository/RelacionReqConRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/repository/RemitosDetalleRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/repository/RemitosRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/repository/ReqHojaRutaRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/repository/ReqRefRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/repository/RequerimientoRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/repository/SeriesRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/repository/SucursalesRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/repository/TipoOperacionesRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/repository/TipoRequerimientoRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/repository/TransporteRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/repository/UserRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/repository/UsersxGrupoRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/repository/UsuarioPlantaRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/rest/ClientesAspRestService.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/service/ClienteAspService.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/service/CurrentUser.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/service/CurrentUserDetailsService.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/service/DepositosService.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/service/RequerimientoService.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/service/ServiceException.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/service/UserService.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/service/UserServiceImpl.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/util/AuditoriasHelper.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/util/Commons.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/util/ConceptosHelper.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/util/EmailHelper.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/util/FileHelper.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/util/LogInterceptor.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/util/MapHelper.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/util/MoviminetosHelper.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/com/aconcaguasf/basa/digitalize/util/StringHelper.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/data/script.sql" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/css/App.Modules.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/css/angular-material.min.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/css/animate.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/css/bootstrap.min.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/css/ngNotificationsBar.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/css/style.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/css/ui-grid.min.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/css/ui-grid.ttf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/css/ui-grid.woff" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/favicon.ico" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/fonts/glyphicons-halflings-regular.ttf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/fonts/glyphicons-halflings-regular.woff" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/img/Adjuntar HdR.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/img/Asignar HdR.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/img/Asignar tarea.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/img/Cambiar tipo.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/img/Cancelado.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/img/Cargar Datos.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/img/Controlar Elementos.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/img/Controlar Remitos.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/img/Correo Enviado.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/img/Crear Remito.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/img/Digitalizar Remitos.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/img/Digitalizar.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/img/En Correo.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/img/Esperar Cliente.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/img/Finalizado.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/img/Finalizar.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/img/Imprimir Etiquetas.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/img/Ingresar Etiquetas.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/img/Ingresar Precintos.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/img/Leer Hdr y Remitos.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/img/LogoBasa.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/img/Marcar Elementos.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/img/Requerimiento antiguo.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/img/Verificar Digitales.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/img/_image10_.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/img/_image11_.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/img/_image1_.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/img/_image2_.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/img/_image3_.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/img/_image4_.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/img/_image5_.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/img/_image6_.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/img/_image7_.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/img/_image8_.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/img/_image9_.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/img/firmaCorreo.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/img/leido.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/img/logo_basa.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/img/logocus2.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/img/no_leido.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/img/wip.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/jasper/InformesOperacion.jrxml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/jasper/reporteRemitoCabecera.jasper" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/jasper/reporteRemitoCabecera.jrxml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/jasper/subReporteCajasVaciasDetalle.jasper" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/jasper/subReporteCajasVaciasDetalle.jrxml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/jasper/subReporteRemitoContenedor.jasper" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/jasper/subReporteRemitoContenedor.jrxml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/jasper/subReporteRemitoContenido.jasper" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/jasper/subReporteRemitoContenido.jrxml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/js/admin_conceptos.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/js/app.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/js/asignar_tarea.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/js/cambiar_tipo.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/js/config.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/js/controlar_elementos.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/js/controlar_remitos.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/js/controllers/filtroReqCtrl.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/js/controllers/remitoCtrl.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/js/form_print.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/js/forms.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/js/hoja_ruta.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/js/leer_hdr_y_remitos.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/js/lib/JsBarcode.all.min.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/js/lib/ObjectPath.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/js/lib/angular-animate.min.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/js/lib/angular-aria.min.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/js/lib/angular-material.min.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/js/lib/angular-messages.min.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/js/lib/angular-min-v2.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/js/lib/angular-minv1.2.10.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/js/lib/angular-route.min.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/js/lib/angular-sanitize.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/js/lib/angular-schema-form.min.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/js/lib/angular-touch.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/js/lib/angular-ui-router.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/js/lib/angular.min.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/js/lib/autoFitColumns.min.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/js/lib/autosize.min.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/js/lib/bootstrap-decorator.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/js/lib/csv.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/js/lib/jquery-3.2.1.min.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/js/lib/jquery.autosize.min.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/js/lib/jspdf.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/js/lib/jspdf.min.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/js/lib/jspdf.plugin.autotable.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/js/lib/ng-contextmenu.min.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/js/lib/ngNotificationsBar.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/js/lib/pdfmake.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/js/lib/tv4.min.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/js/lib/ui-bootstrap-tpls-0.13.0.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/js/lib/ui-grid.min.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/js/lib/vfs_fonts.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/js/login.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/js/marcar_elementos.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/js/mensajes_dialog.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/js/schemas.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/js/services/clienteService.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/js/services/elementoService.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/js/services/grillaHojaRutaService.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/js/services/hojaRutaService.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/js/services/operacionService.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/js/services/remitoService.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/js/services/reportService.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/js/services/requerimientoService.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/js/shared/constanst.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/js/shared/helpers.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/js/shared/messageFactory.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/static/js/uris.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/templates/403.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/templates/admin_conceptos.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/templates/alerta.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/templates/asignar_tarea.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/templates/cambiar_tipo.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/templates/component/App.Component.htm" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/templates/controlar_elementos.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/templates/controlar_remitos.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/templates/dialogs/dialog_find_hdr_by_req.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/templates/dialogs/dialog_message.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/templates/edit-modal.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/templates/hoja_ruta.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/templates/home.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/templates/leer_hdr_y_remitos.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/templates/login.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/templates/login_delete.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/templates/marcar_elementos.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/templates/mensajes_dialog.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/templates/pages/remitos.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/templates/publisher/browse.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/templates/publisher/publish.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/templates/requerimientoFiltros.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/classes/templates/requerimientos.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/accessors-smart-1.1.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/activation-1.1.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/adal4j-1.0.0.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/antlr-2.7.7.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/aopalliance-1.0.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/asm-5.0.3.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/aspectjweaver-1.8.9.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/assertj-core-2.5.0.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/azure-core-0.9.3.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/azure-keyvault-0.9.3.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/barbecue-1.5-beta1.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/batik-anim-1.7.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/batik-awt-util-1.7.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/batik-css-1.7.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/batik-dom-1.7.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/batik-ext-1.7.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/batik-parser-1.7.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/batik-svg-dom-1.7.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/batik-util-1.7.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/batik-xml-1.7.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/bcprov-jdk15on-1.52.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/castor-core-1.3.3.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/castor-xml-1.3.3.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/classmate-1.3.1.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/commons-beanutils-1.9.2.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/commons-codec-1.10.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/commons-collections-3.2.2.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/commons-digester-2.1.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/commons-io-2.4.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/commons-lang-2.6.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/commons-lang3-3.3.1.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/commons-logging-1.1.1.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/dom4j-1.6.1.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/ecj-4.4.2.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/geronimo-jta_1.1_spec-1.1.1.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/google-collections-1.0.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/groovy-2.4.7.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/gson-2.8.0.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/hamcrest-core-1.3.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/hamcrest-library-1.3.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/hibernate-commons-annotations-5.0.1.Final.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/hibernate-core-5.0.9.Final.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/hibernate-entitymanager-5.0.9.Final.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/hibernate-jpa-2.1-api-1.0.0.Final.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/hibernate-validator-5.2.4.Final.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/httpclient-4.5.2.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/httpcore-4.4.5.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/icu4j-57.1.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/itext-2.1.7.js6.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/jackson-annotations-2.8.1.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/jackson-core-2.8.1.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/jackson-core-asl-1.9.2.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/jackson-databind-2.8.1.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/jackson-jaxrs-1.9.2.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/jackson-mapper-asl-1.9.2.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/jackson-xc-1.9.2.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/jandex-2.0.0.Final.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/jasperreports-6.7.0.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/javassist-3.20.0-GA.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/javax.inject-1.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/javax.transaction-api-1.2.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/jaxb-api-2.2.2.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/jaxb-impl-2.2.3-1.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/jboss-logging-3.3.0.Final.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/jcip-annotations-1.0.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/jcl-over-slf4j-1.7.21.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/jcommon-1.0.23.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/jersey-client-1.13.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/jersey-core-1.13.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/jersey-json-1.13.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/jettison-1.1.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/jfreechart-1.0.19.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/json-20140107.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/json-smart-2.2.1.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/jsonassert-1.3.0.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/jul-to-slf4j-1.7.21.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/junit-4.12.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/lang-tag-1.4.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/log4j-over-slf4j-1.7.21.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/logback-classic-1.1.7.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/logback-core-1.1.7.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/mail-1.4.7.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/mockito-core-1.10.19.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/mssql-jdbc-6.1.0.jre8.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/nimbus-jose-jwt-3.1.2.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/oauth2-oidc-sdk-4.5.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/objenesis-2.1.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/ognl-3.0.8.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/slf4j-api-1.7.21.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/snakeyaml-1.17.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/spring-aop-4.3.2.RELEASE.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/spring-aspects-4.3.2.RELEASE.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/spring-beans-4.3.2.RELEASE.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/spring-boot-1.4.0.RELEASE.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/spring-boot-autoconfigure-1.4.0.RELEASE.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/spring-boot-starter-1.4.0.RELEASE.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/spring-boot-starter-aop-1.4.0.RELEASE.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/spring-boot-starter-data-jpa-1.4.0.RELEASE.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/spring-boot-starter-jdbc-1.4.0.RELEASE.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/spring-boot-starter-logging-1.4.0.RELEASE.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/spring-boot-starter-security-1.4.0.RELEASE.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/spring-boot-starter-test-1.4.0.RELEASE.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/spring-boot-starter-thymeleaf-1.4.0.RELEASE.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/spring-boot-starter-tomcat-1.4.0.RELEASE.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/spring-boot-starter-web-1.4.0.RELEASE.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/spring-boot-test-1.4.0.RELEASE.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/spring-boot-test-autoconfigure-1.4.0.RELEASE.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/spring-context-4.3.2.RELEASE.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/spring-context-support-4.3.3.RELEASE.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/spring-core-4.3.2.RELEASE.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/spring-data-commons-1.12.2.RELEASE.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/spring-data-jpa-1.10.2.RELEASE.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/spring-expression-4.3.2.RELEASE.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/spring-jdbc-4.3.2.RELEASE.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/spring-orm-4.3.2.RELEASE.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/spring-security-config-4.1.1.RELEASE.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/spring-security-core-4.1.1.RELEASE.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/spring-security-test-4.1.1.RELEASE.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/spring-security-web-4.1.1.RELEASE.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/spring-test-4.3.2.RELEASE.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/spring-tx-4.3.2.RELEASE.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/spring-web-4.3.2.RELEASE.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/spring-webmvc-4.3.2.RELEASE.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/stax-1.2.0.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/stax-api-1.0-2.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/stax-api-1.0.1.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/thymeleaf-2.1.5.RELEASE.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/thymeleaf-extras-springsecurity4-2.1.2.RELEASE.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/thymeleaf-layout-dialect-1.4.0.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/thymeleaf-spring4-2.1.5.RELEASE.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/tomcat-embed-core-8.5.4.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/tomcat-embed-el-8.5.4.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/tomcat-embed-websocket-8.5.4.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/tomcat-jdbc-8.5.4.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/tomcat-juli-8.5.4.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/unbescape-1.1.0.RELEASE.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/validation-api-1.1.0.Final.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/xalan-2.6.0.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/xml-apis-1.4.01.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/basa-1.6.0/WEB-INF/lib/xml-apis-ext-1.3.04.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/Reportes/Imagen/InformesOperacion.jrxml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/Reportes/Imagen/LogoBasa.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/Reportes/Imagen/LogoCustodia.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/Reportes/Imagen/reporteRemitoCabecera.jrxml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/Reportes/InformesOperacion.jrxml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/Reportes/Remitos/InformesOperacion.jasper" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/Reportes/Remitos/InformesOperacion.jrxml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/Reportes/Remitos/LogoBasa.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/Reportes/Remitos/LogoCustodia.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/Reportes/Remitos/reporteRemitoCabecera.jasper" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/Reportes/Remitos/reporteRemitoCabecera.jrxml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/Reportes/Remitos/subReporteCajasVaciasDetalle.jasper" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/Reportes/Remitos/subReporteCajasVaciasDetalle.jrxml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/Reportes/Remitos/subReporteRemitoContenedor.jasper" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/Reportes/Remitos/subReporteRemitoContenedor.jrxml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/Reportes/Remitos/subReporteRemitoContenido.jasper" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/Reportes/Remitos/subReporteRemitoContenido.jrxml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/Reportes/firmaCorreo.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/application-dev.properties" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/application.properties" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/Application.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/bussiness/ElementosBussiness.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/bussiness/FiltersBussiness.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/bussiness/HojaRutaBussiness.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/bussiness/MovimientosBussiness.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/bussiness/OperacionBussiness.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/bussiness/RemitoBussiness.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/bussiness/RequerimientoBussiness.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/config/Const.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/config/MvcConfig.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/config/WebSecurityConfig$SecurityConfig.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/config/WebSecurityConfig.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/controller/ConceptosController.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/controller/ElementosController.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/controller/FiltersController.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/controller/HojaRutaController.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/controller/MensajesController.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/controller/OperacionesController.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/controller/RemitoController.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/controller/ReportesController.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/controller/RequerimientoController.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/controller/SiguienteOperacionController.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/dto/BrokerCantidad.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/dto/BrokerConsultaDigital.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/dto/BrokerElementos.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/dto/BrokerHdR.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/dto/BrokerModificarReq.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/dto/BrokerOperaciones.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/dto/BrokerPrecintos.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/dto/BrokerRemitos.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/dto/BrokerRequerimientos.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/dto/BrokerUsuario.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/dto/ConceptosFilter.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/dto/ElementosWrapper.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/dto/Filter.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/dto/OperacionesFilter.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/dto/OperacionesWrapper.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/dto/ctrl/ClienteEmpDTO.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/dto/ctrl/ElementosDTO.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/dto/ctrl/HojaRutaDTO.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/dto/ctrl/NewHdrDTO.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/dto/ctrl/RemitoProcesoDTO$ElementoRemito.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/dto/ctrl/RemitoProcesoDTO.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/dto/ctrl/ReportDTO.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/dto/ctrl/ReqControlarElementoDTO.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/dto/ctrl/ReqControlarRemitosDTO.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/dto/ctrl/RequerimientoHdrDTO.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/dto/ctrl/ResponseDTO.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/dto/reporte/HojaRutaReporte.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/dto/reporte/OperacionElementoReporte.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/dto/reporte/RequerimientoReporte.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/exceptions/CustomException.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/model/Accion.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/model/Auditoria.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/model/ClienteEmp.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/model/ClienteEmpleados.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/model/ClientesAsp.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/model/ClientesDirecciones.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/model/CodigoContenedor.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/model/CodigoElemento.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/model/ConceptosFacturables.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/model/ConfigReport.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/model/ConfigReportParam.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/model/Depositos.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/model/Direcciones.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/model/ElementoHistorico.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/model/Elementos.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/model/ElementosLite.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/model/Empresas.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/model/EstadoElementoHojaRuta.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/model/EstadoHojaRuta.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/model/EstadoReqHojaRuta.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/model/Estanterias.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/model/HdRxOperacion.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/model/HojaRuta.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/model/HojaRutaLite.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/model/IdReqHdr.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/model/Lecturas.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/model/LecturasDetalles.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/model/Localidades.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/model/Mensajes.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/model/Modulos.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/model/MovimientoRemito.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/model/Movimientos.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/model/Nombres.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/model/Operaciones.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/model/Personas.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/model/PersonasFisicas.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/model/PersonasJuridicas.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/model/Posiciones.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/model/Provincias.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/model/Referencia.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/model/RelacionOpEl.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/model/RelacionReqConF.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/model/Remitos.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/model/RemitosDetalle.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/model/ReqRef.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/model/Requerimiento.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/model/RequerimientoHojaRuta.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/model/RequerimientoLite.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/model/RolesGrupo.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/model/Series.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/model/Sucursales.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/model/TipoElemento.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/model/TipoOperaciones.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/model/TipoRequerimiento.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/model/Transporte.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/model/User.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/model/Users.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/model/UsersxGrupo.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/model/UsuariosPlanta.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/repository/AccionRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/repository/AuditoriasRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/repository/ClienteEmpRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/repository/ClientesAspRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/repository/ClientesDireccionesRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/repository/ConceptosFacturablesRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/repository/ConfigReportParamRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/repository/ConfigReportRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/repository/DepositosRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/repository/DireccionesRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/repository/ElementoHistoricoRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/repository/ElementosLiteRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/repository/ElementosRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/repository/EstadoElementoHojaRutaRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/repository/EstadoHojaRutaRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/repository/EstadoReqHojaRutaRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/repository/HdRxOperacionRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/repository/HojaRutaRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/repository/LecturasDetallesRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/repository/LecturasRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/repository/MensajesRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/repository/MovimientoRemitoRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/repository/MovimientosRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/repository/OperacionesRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/repository/PersonasFisicasRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/repository/PersonasJuridicasRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/repository/PersonasRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/repository/RelacionOpElRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/repository/RelacionReqConRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/repository/RemitosDetalleRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/repository/RemitosRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/repository/ReqHojaRutaRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/repository/ReqRefRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/repository/RequerimientoRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/repository/SeriesRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/repository/SucursalesRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/repository/TipoOperacionesRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/repository/TipoRequerimientoRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/repository/TransporteRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/repository/UserRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/repository/UsersxGrupoRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/repository/UsuarioPlantaRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/rest/ClientesAspRestService.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/service/ClienteAspService.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/service/CurrentUser.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/service/CurrentUserDetailsService.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/service/DepositosService.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/service/RequerimientoService.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/service/ServiceException.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/service/UserService.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/service/UserServiceImpl.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/util/AuditoriasHelper.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/util/Commons.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/util/ConceptosHelper.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/util/EmailHelper.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/util/FileHelper.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/util/LogInterceptor.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/util/MapHelper.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/util/MoviminetosHelper.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/com/aconcaguasf/basa/digitalize/util/StringHelper.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/data/script.sql" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/css/App.Modules.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/css/angular-material.min.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/css/animate.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/css/bootstrap.min.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/css/ngNotificationsBar.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/css/style.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/css/ui-grid.min.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/css/ui-grid.ttf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/css/ui-grid.woff" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/favicon.ico" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/fonts/glyphicons-halflings-regular.ttf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/fonts/glyphicons-halflings-regular.woff" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/img/Adjuntar HdR.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/img/Asignar HdR.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/img/Asignar tarea.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/img/Cambiar tipo.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/img/Cancelado.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/img/Cargar Datos.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/img/Controlar Elementos.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/img/Controlar Remitos.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/img/Correo Enviado.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/img/Crear Remito.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/img/Digitalizar Remitos.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/img/Digitalizar.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/img/En Correo.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/img/Esperar Cliente.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/img/Finalizado.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/img/Finalizar.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/img/Imprimir Etiquetas.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/img/Ingresar Etiquetas.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/img/Ingresar Precintos.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/img/Leer Hdr y Remitos.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/img/LogoBasa.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/img/Marcar Elementos.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/img/Requerimiento antiguo.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/img/Verificar Digitales.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/img/_image10_.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/img/_image11_.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/img/_image1_.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/img/_image2_.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/img/_image3_.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/img/_image4_.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/img/_image5_.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/img/_image6_.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/img/_image7_.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/img/_image8_.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/img/_image9_.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/img/firmaCorreo.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/img/leido.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/img/logo_basa.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/img/logocus2.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/img/no_leido.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/img/wip.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/jasper/InformesOperacion.jrxml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/jasper/reporteRemitoCabecera.jasper" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/jasper/reporteRemitoCabecera.jrxml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/jasper/subReporteCajasVaciasDetalle.jasper" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/jasper/subReporteCajasVaciasDetalle.jrxml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/jasper/subReporteRemitoContenedor.jasper" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/jasper/subReporteRemitoContenedor.jrxml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/jasper/subReporteRemitoContenido.jasper" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/jasper/subReporteRemitoContenido.jrxml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/js/admin_conceptos.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/js/app.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/js/asignar_tarea.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/js/cambiar_tipo.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/js/config.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/js/controlar_elementos.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/js/controlar_remitos.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/js/controllers/filtroReqCtrl.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/js/controllers/remitoCtrl.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/js/form_print.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/js/forms.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/js/hoja_ruta.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/js/leer_hdr_y_remitos.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/js/lib/JsBarcode.all.min.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/js/lib/ObjectPath.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/js/lib/angular-animate.min.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/js/lib/angular-aria.min.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/js/lib/angular-material.min.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/js/lib/angular-messages.min.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/js/lib/angular-min-v2.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/js/lib/angular-minv1.2.10.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/js/lib/angular-route.min.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/js/lib/angular-sanitize.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/js/lib/angular-schema-form.min.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/js/lib/angular-touch.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/js/lib/angular-ui-router.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/js/lib/angular.min.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/js/lib/autoFitColumns.min.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/js/lib/autosize.min.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/js/lib/bootstrap-decorator.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/js/lib/csv.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/js/lib/jquery-3.2.1.min.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/js/lib/jquery.autosize.min.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/js/lib/jspdf.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/js/lib/jspdf.min.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/js/lib/jspdf.plugin.autotable.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/js/lib/ng-contextmenu.min.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/js/lib/ngNotificationsBar.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/js/lib/pdfmake.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/js/lib/tv4.min.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/js/lib/ui-bootstrap-tpls-0.13.0.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/js/lib/ui-grid.min.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/js/lib/vfs_fonts.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/js/login.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/js/marcar_elementos.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/js/mensajes_dialog.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/js/schemas.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/js/services/clienteService.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/js/services/elementoService.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/js/services/grillaHojaRutaService.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/js/services/hojaRutaService.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/js/services/operacionService.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/js/services/remitoService.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/js/services/reportService.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/js/services/requerimientoService.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/js/shared/constanst.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/js/shared/helpers.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/js/shared/messageFactory.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/static/js/uris.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/templates/403.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/templates/admin_conceptos.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/templates/alerta.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/templates/asignar_tarea.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/templates/cambiar_tipo.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/templates/component/App.Component.htm" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/templates/controlar_elementos.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/templates/controlar_remitos.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/templates/dialogs/dialog_find_hdr_by_req.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/templates/dialogs/dialog_message.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/templates/edit-modal.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/templates/hoja_ruta.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/templates/home.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/templates/leer_hdr_y_remitos.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/templates/login.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/templates/login_delete.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/templates/marcar_elementos.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/templates/mensajes_dialog.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/templates/pages/remitos.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/templates/publisher/browse.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/templates/publisher/publish.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/templates/requerimientoFiltros.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/classes/templates/requerimientos.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/maven-archiver/pom.properties" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/maven-status/maven-compiler-plugin/testCompile/default-testCompile/createdFiles.lst" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/maven-status/maven-compiler-plugin/testCompile/default-testCompile/inputFiles.lst" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/test-classes/com/aconcaguasf/basa/digitalize/controller/ElementosControllerTest.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/test-classes/com/aconcaguasf/basa/digitalize/controller/FiltersControllerTest.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/test-classes/com/aconcaguasf/basa/digitalize/controller/HojaRutaControllerTest.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/test-classes/com/aconcaguasf/basa/digitalize/controller/MensajesControllerTest.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/test-classes/com/aconcaguasf/basa/digitalize/controller/OperacionesControllerTest$1.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/test-classes/com/aconcaguasf/basa/digitalize/controller/OperacionesControllerTest$2.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/test-classes/com/aconcaguasf/basa/digitalize/controller/OperacionesControllerTest.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/basa-asf/target/test-classes/com/aconcaguasf/basa/digitalize/controller/RequerimientoControllerTest.class" beforeDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="ProjectId" id="38Cn7hcXbi1UQD0v4mTNX8WEgvr" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">
+    <property name="RunOnceActivity.OpenProjectViewOnStart" value="true" />
+    <property name="RunOnceActivity.ShowReadmeOnStart" value="true" />
+    <property name="WebServerToolWindowFactoryState" value="false" />
+    <property name="aspect.path.notification.shown" value="true" />
+    <property name="last_opened_file_path" value="$PROJECT_DIR$/basa-asf" />
+  </component>
+  <component name="RunManager">
+    <configuration default="true" type="ArquillianJUnit" factoryName="" nameIsGenerated="true">
+      <option name="arquillianRunConfiguration">
+        <value>
+          <option name="containerStateName" value="" />
+        </value>
+      </option>
+      <option name="TEST_OBJECT" value="class" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="f66b3fdc-833b-4fd3-93cf-dd0a64c3cad5" name="Default Changelist" comment="" />
+      <created>1768312261764</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1768312261764</updated>
+      <workItem from="1768312263721" duration="77000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+</project>

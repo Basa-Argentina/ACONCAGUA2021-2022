@@ -47,6 +47,7 @@ com\aconcaguasf\basa\digitalize\model\Provincias.class
 com\aconcaguasf\basa\digitalize\model\Sucursales.class
 com\aconcaguasf\basa\digitalize\model\ClientesAsp.class
 com\aconcaguasf\basa\digitalize\repository\LecturasDetallesRepository.class
+com\aconcaguasf\basa\digitalize\dto\ElementosOperacionDTO.class
 com\aconcaguasf\basa\digitalize\controller\ElementosController.class
 com\aconcaguasf\basa\digitalize\model\Direcciones.class
 com\aconcaguasf\basa\digitalize\model\Mensajes.class
@@ -119,6 +120,7 @@ com\aconcaguasf\basa\digitalize\repository\UserRepository.class
 com\aconcaguasf\basa\digitalize\config\WebSecurityConfig.class
 com\aconcaguasf\basa\digitalize\bussiness\RemitoBussiness.class
 com\aconcaguasf\basa\digitalize\controller\MensajesController.class
+com\aconcaguasf\basa\digitalize\service\ElementosOperacionProjection.class
 com\aconcaguasf\basa\digitalize\model\ClienteEmp.class
 com\aconcaguasf\basa\digitalize\util\StringHelper.class
 com\aconcaguasf\basa\digitalize\controller\OperacionesController.class

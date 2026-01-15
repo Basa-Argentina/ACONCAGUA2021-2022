@@ -14,6 +14,7 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -65,6 +66,7 @@ public class RequerimientoBussiness {
                     }
                 }
             }else{
+
                 responseDTOList.add(new ResponseDTO(ERR_100, par.getKey().toString(), ERR_100_MENSAJE));
             }
         });
@@ -110,7 +112,7 @@ public class RequerimientoBussiness {
     public ResponseDTO matchElementsRequerimientos(List<String> elementos, String nroHdR) {
         List<ResponseDTO> responseList = new ArrayList<>();
         List<RequerimientoHojaRuta> requerimientoHojaRutas =
-                reqHojaRutaRepository.findAllByIdHojaRuta(hojaRutaRepository.findHdrByNumero(nroHdR).getId());
+                reqHojaRutaRepository.findAllByIdHojaRuta(hojaRutaRepository.findHdrByNumero(nroHdR).getId(), Arrays.asList(1,3));
         if (requerimientoHojaRutas != null && !requerimientoHojaRutas.isEmpty()) {
             requerimientoHojaRutas.forEach(rhr -> {
                 Requerimiento requerimiento = requerimientoRepository.findRequerimientosById(rhr.getIdRequerimiento());
@@ -154,7 +156,7 @@ public class RequerimientoBussiness {
 
     public ResponseDTO matchRemitosRequerimientos(List<String> remitosList, String nroHdR) {
         List<ResponseDTO> responseList = new ArrayList<>();
-        List<RequerimientoHojaRuta> requerimientoHojaRutas = reqHojaRutaRepository.findAllByIdHojaRuta(hojaRutaRepository.findHdrByNumero(nroHdR).getId());
+        List<RequerimientoHojaRuta> requerimientoHojaRutas = reqHojaRutaRepository.findAllByIdHojaRuta(hojaRutaRepository.findHdrByNumero(nroHdR).getId(), Arrays.asList(1,3));
 
         List<Requerimiento> reqBackOperacion = new ArrayList<>(), reqNextOperacion = new ArrayList<>();
 

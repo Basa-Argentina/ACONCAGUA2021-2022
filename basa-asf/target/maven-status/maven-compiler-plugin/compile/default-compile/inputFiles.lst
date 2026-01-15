@@ -70,6 +70,7 @@ D:\ACONCAGUA2021-2022\basa-asf\src\main\java\com\aconcaguasf\basa\digitalize\mod
 D:\ACONCAGUA2021-2022\basa-asf\src\main\java\com\aconcaguasf\basa\digitalize\config\WebSecurityConfig.java
 D:\ACONCAGUA2021-2022\basa-asf\src\main\java\com\aconcaguasf\basa\digitalize\model\Posiciones.java
 D:\ACONCAGUA2021-2022\basa-asf\src\main\java\com\aconcaguasf\basa\digitalize\repository\TipoRequerimientoRepository.java
+D:\ACONCAGUA2021-2022\basa-asf\src\main\java\com\aconcaguasf\basa\digitalize\dto\ElementosOperacionDTO.java
 D:\ACONCAGUA2021-2022\basa-asf\src\main\java\com\aconcaguasf\basa\digitalize\repository\SeriesRepository.java
 D:\ACONCAGUA2021-2022\basa-asf\src\main\java\com\aconcaguasf\basa\digitalize\bussiness\RemitoBussiness.java
 D:\ACONCAGUA2021-2022\basa-asf\src\main\java\com\aconcaguasf\basa\digitalize\dto\ctrl\NewHdrDTO.java
@@ -165,5 +166,6 @@ D:\ACONCAGUA2021-2022\basa-asf\src\main\java\com\aconcaguasf\basa\digitalize\uti
 D:\ACONCAGUA2021-2022\basa-asf\src\main\java\com\aconcaguasf\basa\digitalize\model\Empresas.java
 D:\ACONCAGUA2021-2022\basa-asf\src\main\java\com\aconcaguasf\basa\digitalize\repository\PersonasFisicasRepository.java
 D:\ACONCAGUA2021-2022\basa-asf\src\main\java\com\aconcaguasf\basa\digitalize\model\Accion.java
+D:\ACONCAGUA2021-2022\basa-asf\src\main\java\com\aconcaguasf\basa\digitalize\service\ElementosOperacionProjection.java
 D:\ACONCAGUA2021-2022\basa-asf\src\main\java\com\aconcaguasf\basa\digitalize\repository\ConfigReportRepository.java
 D:\ACONCAGUA2021-2022\basa-asf\src\main\java\com\aconcaguasf\basa\digitalize\bussiness\MovimientosBussiness.java

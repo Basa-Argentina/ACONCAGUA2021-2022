@@ -26,6 +26,10 @@ import java.security.Principal;
 import java.sql.Date;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -117,21 +121,24 @@ public class OperacionesController {
 
         Integer dia = filtro.getDate();
         Calendar calendar = Calendar.getInstance();
-        calendar.add(Calendar.DAY_OF_YEAR, -dia);
-        java.util.Date date = calendar.getTime();
+       calendar.add(Calendar.DAY_OF_YEAR, -dia);
+       java.util.Date date = calendar.getTime();
+     //   LocalDate localDate = LocalDate.of(2025, 10, 5);
+     //   java.util.Date date = java.sql.Date.valueOf(localDate);
 
         // Sort descending and Search the first #### elements
         Pageable pageRequest = new PageRequest(filtro.getPage(), Integer.MAX_VALUE, new Sort(Sort.Direction.DESC, "id"));
-       // Pageable pageRequest = new PageRequest(0,500);
+       //  Pageable pageRequest = new PageRequest(0,500);
 
         if (filtro.getNum_requerimiento() != null){
-            operaciones = operacionesRepository.findOperacionesByNumReq(filtro.getNum_requerimiento(), pageRequest);
+          operaciones = operacionesRepository.findOperacionesByNumReq(filtro.getNum_requerimiento(), pageRequest);
         }else if(filtro.getCodigo_elemento() != null) {
             operaciones = operacionesRepository.findOperacionesByCodigoElemento(filtro.getCodigo_elemento(), pageRequest);
-        }else if(filtro.getSucursal() == 0){
+      }else if(filtro.getSucursal() == 0){
             // Buscar todos los requerimientos sin distincion de Sucursal
-            operaciones = operacionesRepository.findByAllBranchOfficeFilters(filtro.getTipoRequerimiento(), filtro.getEstado(), filtro.getCliente(), date, pageRequest);
-        }else{
+            // Para que no busque ningun requerimiento Lborello 20260113
+            operaciones = operacionesRepository.findByAllBranchOfficeFilters(filtro.getTipoRequerimiento(), filtro.getEstado(), filtro.getCliente(), date,pageRequest);
+       }else{
             // Buscar todos los requerimientos segun Sucursal
             operaciones = operacionesRepository.findByFilters(filtro.getSucursal(), filtro.getTipoRequerimiento(), filtro.getEstado(), filtro.getCliente(), date, pageRequest);
         }
@@ -139,13 +146,13 @@ public class OperacionesController {
             if(operacion.getRequerimiento().getHojaRuta() == null) {
                 operacion.getRequerimiento().setHojaRuta(hojaRutaRepository.findHdrByNumero(hojaRutaRepository.findNroHdrByIdReq(operacion.getRequerimiento().getNumero())));
             }
-            Set<RelacionOpEl> elementos = operacion
+        /*    Set<RelacionOpEl> elementos = operacion
                     .getRelacionOpEl()
                     .stream()
                     .filter(elemento -> !elemento.getEstado().equalsIgnoreCase(Const.OMITIDO))
                     .sorted(Comparator.comparing(RelacionOpEl::getElemento_id))
                     .collect(Collectors.toCollection(LinkedHashSet::new));
-            operacion.setRelacionOpEl(elementos);
+            operacion.setRelacionOpEl(elementos); */
         });
 
         return operaciones;
@@ -162,7 +169,7 @@ public class OperacionesController {
     @RequestMapping(value = "/usuarios/current", method = RequestMethod.GET)
     public User getCurrentUser(@AuthenticationPrincipal Principal principal) throws Exception {
         if (principal == null)
-        throw new Exception("Sesión expirada.");
+            throw new Exception("Sesión expirada.");
         User user = new User();
         Users users = userRepository.findByUsername(principal.getName());
         user.setGrupos(users.getGrupos());
@@ -177,7 +184,7 @@ public class OperacionesController {
     @RequestMapping(value = "/usuarios/check_session", method = RequestMethod.GET)
     public void checkSession(@AuthenticationPrincipal Principal principal) throws Exception {
 
-    if (principal == null)
+        if (principal == null)
             throw new Exception("Sesión expirada.");
     }
 
@@ -311,7 +318,7 @@ public class OperacionesController {
                     obj.put(REQUERIMIENTO, operacion.getRequerimiento().getNumero());
                     obj.put(MENSAJE, ELEMENTOS + elementosRepository.findByElemId(lecturaAB.stream().map(Long::parseLong).collect(Collectors.toList())).toString() + " entregados");
                     stackErrores.add(obj.toString());
-    //                operacion.setTipoOperacion_id(operacion.getTipoOperaciones().getTipoOperacionSiguiente_id() == null ? operacion.getTipoOperacion_id() : operacion.getTipoOperaciones().getTipoOperacionSiguiente_id().toString());
+                    //                operacion.setTipoOperacion_id(operacion.getTipoOperaciones().getTipoOperacionSiguiente_id() == null ? operacion.getTipoOperacion_id() : operacion.getTipoOperaciones().getTipoOperacionSiguiente_id().toString());
 
                     if (!lecturasA.isEmpty()) {
                         obj.put(REQUERIMIENTO, operacion.getRequerimiento().getNumero());
@@ -328,21 +335,21 @@ public class OperacionesController {
                 obj.put(MENSAJE, ELEMENTOS + elementosRepository.findByElemId(lecturasA.stream().map(Long::parseLong).collect(Collectors.toList())).toString() + " Sin movimientos");
                 stackErrores.add(obj.toString());
             }*/
-        } else if (!lecturasA.isEmpty()) {
-            obj.put(REQUERIMIENTO, operacion.getRequerimiento().getNumero());
+            } else if (!lecturasA.isEmpty()) {
+                obj.put(REQUERIMIENTO, operacion.getRequerimiento().getNumero());
 
-            List<String> elementosResult = new ArrayList<>();
+                List<String> elementosResult = new ArrayList<>();
 
-            for (int i = 0; i < lecturasA.size(); i += 300) {
-                List<String> batchIds = lecturasA.subList(i, Math.min(i + 300, lecturasA.size()));
-               List<Long> intList = new ArrayList<>();
-                for(String s : batchIds) intList.add(Long.parseLong(s));
-                elementosResult.addAll(elementosRepository.findByElemId(intList));
+                for (int i = 0; i < lecturasA.size(); i += 300) {
+                    List<String> batchIds = lecturasA.subList(i, Math.min(i + 300, lecturasA.size()));
+                    List<Long> intList = new ArrayList<>();
+                    for(String s : batchIds) intList.add(Long.parseLong(s));
+                    elementosResult.addAll(elementosRepository.findByElemId(intList));
+                }
+
+                obj.put(MENSAJE, ELEMENTOS + elementosResult.toString() + " Sin movimientos");
+                stackErrores.add(obj.toString());
             }
-
-            obj.put(MENSAJE, ELEMENTOS + elementosResult.toString() + " Sin movimientos");
-            stackErrores.add(obj.toString());
-        }
             if (lecturasA.isEmpty() && lecturaAC.isEmpty() &&
                     (!tipo.equals("1") && tipo.equals(SALIDA) && lecturaABC.isEmpty()) || (!tipo.equals("1") && tipo.equals(ENTRADA) && lecturaAB.isEmpty())) {
                 operacion.setTipoOperacion_id(operacion.getTipoOperaciones().getTipoOperacionSiguiente_id() == null ? operacion.getTipoOperacion_id() : operacion.getTipoOperaciones().getTipoOperacionSiguiente_id().toString());
@@ -389,7 +396,15 @@ public class OperacionesController {
                                 currentUser.getId(),
                                 Const.ACCION_MS019ELE
                         );
-                        elementos.setEstado("En Consulta");
+                        if (!operacion.getRequerimiento().getTipoRequerimiento_id().equals("23")) {
+                            elementos.setEstado("En Consulta");
+                            elementos.setUremitoCons("REMITO ASP: " + operacion.getRequerimiento().getRemito().getNumeroSinPrefijo() + "#" +
+                                    operacion.getRequerimiento().getRemito().getFechaEntrega()
+                                            .toLocalDate()
+                                            .format(DateTimeFormatter.ofPattern("dd/MM/yyyy")) +" # "
+                                    +  operacion.getRequerimiento().getRemito().getEmpleadoSolicitante()
+                            );
+                        }
                         if (!elementosContenidos.isEmpty()) {
                             elementosContenidos.forEach(c -> {
                                 movimientosBussiness.crearMovimiento(
@@ -405,7 +420,7 @@ public class OperacionesController {
                                 );
                                 c.setEstado("En Consulta S/C");
                                 if (operacion.getRequerimiento().getTipoRequerimiento_id().equals("23")){
-                                  c.setEstado("De Baja");
+                                    c.setEstado("De Baja");
                                 }
                             });
                         }
@@ -414,6 +429,14 @@ public class OperacionesController {
                         }
                         if (operacion.getRequerimiento().getTipoRequerimiento_id().equals("23")){
                             elementos.setEstado("De Baja");
+                            elementos.setRemitoBaja("REMITO ASP: "+operacion.getRequerimiento().getRemito().getNumeroSinPrefijo() +" # " +
+                                    operacion.getRequerimiento().getRemito().getFechaEntrega()
+                                            .toLocalDate()
+                                            .format(DateTimeFormatter.ofPattern("dd/MM/yyyy"))
+                                    +" # " +  operacion.getRequerimiento().getRemito().getEmpleadoSolicitante()
+                            );
+                            operacion.setTipoOperacion_id("88");
+                            operacionesRepository.save(operacion);
                         }
                     } else if (tipo.equals(ENTRADA)) {
                         elementosBussiness.crearElementoHistorico(
@@ -502,7 +525,7 @@ public class OperacionesController {
                         for (LecturasDetalles detallesEntr : listEntra.getLecturasDetallesList()) {
                             detallesEntr.setEstado_id("1");
                             listaSalida.add(detallesEntr.getElemento_id().toString());
-                           }
+                        }
                         lecturasRepository.save(listEntra);
                     }
                 }catch (Exception e){

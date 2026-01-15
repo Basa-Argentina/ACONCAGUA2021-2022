@@ -15,6 +15,7 @@ public class Const {
     public static final String PROCESADO             = "Procesado";
     public static final String EN_TRANSITO           = "En Transito";
     public static final String OMITIDO               = "Omitido";
+    public static final String CANCELADO               = "Cancelado";
     public static final String MENSAJE               = "mensaje";
     public static final String ANULADA               = "Anulada";
     public static final String ASIGNAR_HDR           = "asignar_hdr";

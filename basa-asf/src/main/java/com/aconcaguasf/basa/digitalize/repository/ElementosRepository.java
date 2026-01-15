@@ -1,6 +1,8 @@
 package com.aconcaguasf.basa.digitalize.repository;
 
+import com.aconcaguasf.basa.digitalize.dto.ElementosOperacionDTO;
 import com.aconcaguasf.basa.digitalize.model.Elementos;
+import com.aconcaguasf.basa.digitalize.service.ElementosOperacionProjection;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -82,6 +84,32 @@ public interface ElementosRepository extends JpaRepository<Elementos, Long> {
     List<Elementos> findContenidos1(@Param("idEle") Long idEle);
 
     Elementos findByCodigoAndClienteEmp_id(String codigo, Long idCliEmp);
+
+    /*@Query(value = "SELECT        e.codigo, x.operacion_id\n" +
+            "FROM            elementos AS e INNER JOIN\n" +
+            "                         x_operacion_elemento AS x ON e.id = x.elemento_id\n" +
+            "WHERE        (e.codigo = :cod) AND (x.estado = 'Pendiente')", nativeQuery = true)
+    Elementos findByReqElement(@Param("cod") String cod); */
+
+    /*@Query(value = "SELECT new com.aconcaguasf.basa.digitalize.dto.ElementosOperacionDTO(e.codigo, x.operacion_id) " +
+            "FROM elementos AS e INNER JOIN " +
+            "     x_operacion_elemento AS x ON e.id = x.elemento_id " +
+            "WHERE e.codigo = :cod AND x.estado = 'Pendiente' ", nativeQuery = true)
+    ElementosOperacionDTO findByReqElement(@Param("cod") String cod);*/
+
+   /* @Query(value = "SELECT e.codigo AS codigo, x.operacion_id AS operacionId " +
+            "FROM elementos e " +
+            "INNER JOIN x_operacion_elemento x ON e.id = x.elemento_id " +
+            "WHERE e.codigo = :cod AND x.estado = 'Pendiente'", nativeQuery = true)
+    ElementosOperacionProjection findByReqElement(@Param("cod") String cod); */
+
+
+    @Query(value = "SELECT e.codigo, x.operacion_id " +
+            "FROM elementos e " +
+            "INNER JOIN x_operacion_elemento x ON e.id = x.elemento_id " +
+            "WHERE e.codigo = :cod AND x.estado = 'Pendiente'", nativeQuery = true)
+    List<Object[]> findByReqElement(@Param("cod") String cod);
+
 
     Elementos findFirstById(Long id);
 

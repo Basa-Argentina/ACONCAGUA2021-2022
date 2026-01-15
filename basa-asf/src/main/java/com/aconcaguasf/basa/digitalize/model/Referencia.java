@@ -3,10 +3,10 @@ package com.aconcaguasf.basa.digitalize.model;
 import javax.persistence.*;
 import java.sql.Date;
 
-
 /**
  * Created by acorrea on 03/07/2017.
  */
+
 @Entity
 @Table(name = "referencia")
 public class Referencia {

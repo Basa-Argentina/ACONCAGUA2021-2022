@@ -16,7 +16,8 @@ app.controller('HdRCtrl', function ($scope,
                                     hojaRutaRemito,
                                     grillaHojaRutaFactory,
                                     hojaRutaFactory,
-                                    notifications
+                                    notifications,
+                                    uiGridConstants
 ) {
 
     function warnAlert(text, sound){ notifications.showWarning({message: text}); if(sound){ soundError.play(); } }
@@ -38,8 +39,8 @@ app.controller('HdRCtrl', function ($scope,
     $scope.enableGuardarImprimir = false;
 
     //Labels buttons
-    $scope.labelButtonImprimir   = 'Guardar e Imprimir';    //Sólo se muestra cuando la HdR se está creando
-    $scope.labelButtonReImprimir = 'Reimprimir';            //Se mostrará cuando se consulte una HdR. Si se le asignan nuevos requerimientos o se quitan, mostrará "Crear nueva versión"
+    $scope.labelButtonImprimir   = 'Guardar';    //Sólo se muestra cuando la HdR se está creando
+    $scope.labelButtonReImprimir = 'ReImprimir';            //Se mostrará cuando se consulte una HdR. Si se le asignan nuevos requerimientos o se quitan, mostrará "Crear nueva versión"
     $scope.labelButtonControlar  = 'Controlar';             //"Leer elementos", "Leer remitos". Dependerá del tipo de operación en el que se encuentren los requerimientos
     $scope.labelButtonVaciar     = 'Vaciar';
 
@@ -128,12 +129,16 @@ app.controller('HdRCtrl', function ($scope,
         treeRowHeaderAlwaysVisible     : true,
         showColumnFooter               : true,
         enableGridMenu                 : true,
+        enableSorting                  : true,
+        suppressMultiSort              : true,
         saveFocus                      : false,
         saveScroll                     : true,
         saveGroupingExpandedStates     : true,
         paginationPageSizes            : [25, 50, 100, 250, 500, 1000],
         paginationPageSize             : 250,
         enableAutoFitColumns           : true,
+        enableRowSelection             : true, // Habilitar la selección de fila
+        enableRowHeaderSelection      : true,
         columnDefs                     : [
             {
                 field: 'codigo_cliente',            //clienteEmp.codigo
@@ -328,7 +333,7 @@ app.controller('HdRCtrl', function ($scope,
             $scope.enableGuardarImprimir = ($scope.gridOptionsHdR.data.length > 0);
             $scope.enableControlar       = false;
         }else{  //HdR existente
-            $scope.labelButtonReImprimir = ($scope.detectarCambiosEnGrilla() ? 'Nueva versión' : 'Reimprimir');
+            $scope.labelButtonReImprimir = ($scope.detectarCambiosEnGrilla() ? 'Nueva versión' : 'Imprimir');
             $scope.enableReimprimir      = true;
             $scope.enableGuardarImprimir = false;
 
@@ -384,13 +389,10 @@ app.controller('HdRCtrl', function ($scope,
     };
 
     $scope.determinarTipoOperacion = function(pRequerimientos){
-
         let reqTipoOp = [];
-
         reqTipoOp = pRequerimientos.filter(requerimiento => ($scope.toSnakeCase(requerimiento.tipo_operacion) === CONST.LEER_HDR_Y_REMITOS));
         if (reqTipoOp.length === $scope.gridOptionsHdR.data.length)
             return CONST.LEER_HDR_Y_REMITOS;
-
 
         reqTipoOp = pRequerimientos.filter(requerimiento => (
             $scope.toSnakeCase(requerimiento.tipo_operacion) === CONST.CONTROLAR_ELEMENTOS || $scope.toSnakeCase(requerimiento.tipo_movimiento) === 'ingreso' && $scope.toSnakeCase(requerimiento.tipo_operacion) === CONST.LEER_HDR_Y_REMITOS)
@@ -400,7 +402,6 @@ app.controller('HdRCtrl', function ($scope,
 
         if (reqTipoOp.length === 0)
             return 'no_controla';
-
         return CONST.ERR;
     };
 
@@ -410,7 +411,6 @@ app.controller('HdRCtrl', function ($scope,
 
     $scope.buttonClick = function (opcion, ev = null) {
         $scope.validateSession();
-
         switch (opcion) {
             case 'controlar':
                 $scope.mostrarModal(ev);
@@ -463,16 +463,37 @@ app.controller('HdRCtrl', function ($scope,
         }
     };
 
-    $scope.imprimirPDF = function(pNumeroHdR, pCopia = 'ORIGINAL'){
+
+  /*  $scope.imprimirPDF = function(pNumeroHdR, pCopia = 'ORIGINAL'){
         let data = {
             Hdr            : pNumeroHdR,
             sectores       : [],
         };
+
         printHojaRuta($scope.gridOptionsHdR.data, data, pCopia);
+
+    }; */
+    $scope.imprimirPDF = function(pNumeroHdR, pCopia = 'ORIGINAL'){
+        let data = {
+            Hdr: pNumeroHdR,
+            sectores: [],
+        };
+
+        // Obtener el orden actual de las filas en la grilla
+        $scope.gridApiHdR.core.queueGridRefresh().then(function(){
+            var rowOrder = $scope.gridApiHdR.core.getVisibleRows($scope.gridApiHdR.grid).map(function(row) {
+                return row.entity; // Obtener los datos de la fila
+            });
+
+            // Pasar los datos en el orden actual a la función de impresión
+            printHojaRuta(rowOrder, data, pCopia);
+        });
     };
 
     $scope.guardarHdR = function(pNumeroHdR, pRequerimientos){
 
+
+        // Continúa con la lógica de guardar los datos
         let defer = $q.defer();
 
         let hdr = {

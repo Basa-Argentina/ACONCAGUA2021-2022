@@ -277,6 +277,18 @@ const printHojaRuta = function (row, data, copia) {
 
     genHojaRutaHeader(header);
 
+    // Ordenar por código de cliente
+/*    row.sort((a, b) => {
+        // Verificar si a.codigo_cliente y b.codigo_cliente son cadenas
+        if (typeof a.codigo_cliente === 'string' && typeof b.codigo_cliente === 'string') {
+            return a.codigo_cliente.localeCompare(b.codigo_cliente);
+        } else {
+            // Si no son cadenas, comparar directamente
+            return a.codigo_cliente - b.codigo_cliente;
+        }
+    }); */
+
+
     let posicion = -1;
     let pagina = 1;
     let totalElementos = 0;
@@ -484,7 +496,7 @@ const genTarea = function (posicion, detalle, item) {
         hojaTarea.text(" " + String(item.codigo),100, 140 + posicion);
 
 
-        if (item.referencias != null) {
+        if (item.referencias != null && item.referencias.length > 0 ) {
             hojaTarea.text(
                 ((item.referencias[0].numero1 == null) ? "" : item.referencias[0].numero1) +
                 ((item.referencias[0].texto1 == null) ? "" : "-" + (item.referencias[0].texto1).substring(0, 7)) +
@@ -492,22 +504,28 @@ const genTarea = function (posicion, detalle, item) {
         } else {
             hojaTarea.text("Exp Sin Ref.", 168, 140 + posicion);
         }
-        if (item.codigoContenedor.codigo!=null) {
-            con = " " + item.codigoContenedor.codigo;
-        }else{
-            con = "Sin COdigo "
+        if (item.codigoContenedor !=null) {
+            if (item.codigoContenedor.codigo != null) {
+                con = " " + item.codigoContenedor.codigo;
+            } else {
+                con = "Sin COdigo "
 
+            }
+            if (item.codigoContenedor.ubicacionProvisoria != null) {
+                UbProvisoriaCon = String(item.codigoContenedor.ubicacionProvisoria);
+            }
+            if (item.codigoContenedor.posicion != null) {
+                pos = " E: " + item.codigoContenedor.posicion.estanteria.codigo + " (" + item.codigoContenedor.posicion.posVertical + ";" + item.codigoContenedor.posicion.posHorizontal + ")";
+            }
+            if (item.ubicacionProvisoria != null) {
+                UbProvisoriaLeg = String(item.ubicacionProvisoria);
+            }
+        }else {
+            con = "Sin Caja"
         }
-        if (item.codigoContenedor.ubicacionProvisoria != null)  {
-           UbProvisoriaCon =String(item.codigoContenedor.ubicacionProvisoria) ;
+        if (item.ubicacionProvisoria != null) {
+            UbProvisoriaLeg = String(item.ubicacionProvisoria);
         }
-        if(item.codigoContenedor.posicion != null) {
-            pos = " E: " + item.codigoContenedor.posicion.estanteria.codigo + " (" + item.codigoContenedor.posicion.posVertical + ";" + item.codigoContenedor.posicion.posHorizontal + ")";
-        }
-        if (item.ubicacionProvisoria != null)  {
-            UbProvisoriaLeg =String(item.ubicacionProvisoria) ;
-        }
-
     } else {
         //Cajas
 
@@ -537,7 +555,7 @@ const genTarea = function (posicion, detalle, item) {
     hojaTarea.text(String(item.estado),488, 140 + posicion);
     //Valor Ubicacion Provisoria
     hojaTarea.rect(558, 130 + posicion, 262, 15);
-    if   ((item.referencias) == null){
+    if   ((item.referencias) == null ||  item.referencias.length == 0){
         hojaTarea.text(" " + UbProvisoriaCon + " " + UbProvisoriaLeg, 558, 140 + posicion);
     }
     else {

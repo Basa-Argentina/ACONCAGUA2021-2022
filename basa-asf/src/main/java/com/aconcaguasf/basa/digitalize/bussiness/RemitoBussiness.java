@@ -57,7 +57,6 @@ public class RemitoBussiness {
     public ResponseDTO getRemitoProceso(String codigoRemito){
             String numeroRemito = this.decodificarCodigo(codigoRemito);
             RemitoProcesoDTO remitoProcesoDTO;
-
             List<Elementos> elementosDetalleRemito = new ArrayList<>(),
                     elementosLecturaCamion = new ArrayList<>();
             List<String> codElementosSobrantesCamion = new ArrayList<>(),
@@ -83,7 +82,6 @@ public class RemitoBussiness {
             return new ResponseDTO(Const.ERR, "El remito ingresado corresponde a uno de salida");
        // if (!operacion.getTipoOperaciones().getId().toString().equals("17"))
         //    return new ResponseDTO(Const.ERR, "No se puede Procesar este Remito Ya que su Requerimiento se Encuentra en Estado :\""+ operacion.getTipoOperaciones().getDescripcion()+" \"");
-
         remitoProcesoDTO = new RemitoProcesoDTO();
         remitoProcesoDTO.setCantidadElementos((long) operacion.getRequerimiento().getRemito().getCantidadElementos());
         remitoProcesoDTO.setNumeroRemito(Long.parseLong(numeroRemito));
@@ -99,6 +97,7 @@ public class RemitoBussiness {
         remitoProcesoDTO.setProcesado(Const.NN);
 
         List<Movimientos> movimientos = movimientosRepository.findByRemito_id(remitosRepository.findByNumeroSinPrefijo(numeroRemito).getId());
+
         //---- Remito previamente procesado
 
         if (movimientos.stream().anyMatch(movimiento -> movimiento.getCodigoCarga() != null)){
@@ -145,35 +144,35 @@ public class RemitoBussiness {
             lecturaCamion.getLecturasDetallesList().forEach(elemLectura -> {
                 remitoProcesoDTO.addIdLecturasCamion(elemLectura.getId());
                 Elementos elemento = elementosRepository.findOne(elemLectura.getElemento_id());
+                if (elemento.getClienteEmp_id().equals(operacion.getClienteEmp_id())) {
+                    if (elemento.getEstado().equalsIgnoreCase(Const.ELEM_ESTADO_EN_CLIENTE)) {
+                        codCargaGC.set(this.getCodCargaMov(ultimoCodigoCarga, codCargaGC.get(), codCargaDC.get()));
+                        remitoProcesoDTO.addElementoAgrupado(
+                                new RemitoProcesoDTO.ElementoRemito(elemLectura.getElemento_id(),
+                                        elemLectura.getCodigoBarras(),
+                                        Const.ELEM_COD_GRUPO_GUARDA,
+                                        Const.ELEM_GRUPO_GUARDA,
+                                        codCargaGC.get()));
+                    } else if (elemento.getEstado().equalsIgnoreCase(Const.ELEM_ESTADO_EN_CONSULTA)) {
+                        codCargaDC.set(this.getCodCargaMov(ultimoCodigoCarga, codCargaDC.get(), codCargaGC.get()));
+                        remitoProcesoDTO.addElementoAgrupado(
+                                new RemitoProcesoDTO.ElementoRemito(elemLectura.getElemento_id(),
+                                        elemLectura.getCodigoBarras(),
+                                        Const.ELEM_COD_GRUPO_DEVOLUCION,
+                                        Const.ELEM_GRUPO_DEVOLUCION,
+                                        codCargaDC.get()));
 
-                if (elemento.getEstado().equalsIgnoreCase(Const.ELEM_ESTADO_EN_CLIENTE)){
-                    codCargaGC.set(this.getCodCargaMov(ultimoCodigoCarga, codCargaGC.get(), codCargaDC.get()));
-                    remitoProcesoDTO.addElementoAgrupado(
-                            new RemitoProcesoDTO.ElementoRemito(elemLectura.getElemento_id(),
-                                    elemLectura.getCodigoBarras(),
-                                    Const.ELEM_COD_GRUPO_GUARDA,
-                                    Const.ELEM_GRUPO_GUARDA,
-                                    codCargaGC.get()));
-                }else if (elemento.getEstado().equalsIgnoreCase(Const.ELEM_ESTADO_EN_CONSULTA)){
-                    codCargaDC.set(this.getCodCargaMov(ultimoCodigoCarga, codCargaDC.get(), codCargaGC.get()));
-                    remitoProcesoDTO.addElementoAgrupado(
-                            new RemitoProcesoDTO.ElementoRemito(elemLectura.getElemento_id(),
-                                    elemLectura.getCodigoBarras(),
-                                    Const.ELEM_COD_GRUPO_DEVOLUCION,
-                                    Const.ELEM_GRUPO_DEVOLUCION,
-                                    codCargaDC.get()));
-
-                } else if (elemento.getEstado().equalsIgnoreCase(Const.ELEM_ESTADO_EN_BAJA)) {
-                // Agregar elementos marcados como 'De Baja' a la lista
-               // elementosDeBaja.add(elemento);
-                    remitoProcesoDTO.addElementosDeBaja(
-                            new RemitoProcesoDTO.ElementoRemito(elemLectura.getElemento_id(),
-                                    elemLectura.getCodigoBarras(),
-                                    Const.ELEM_COD_GRUPO_DEVOLUCION,
-                                    Const.ELEM_GRUPO_DEVOLUCION,
-                                    codCargaDC.get()));
-            }
-            });
+                    } else if (elemento.getEstado().equalsIgnoreCase(Const.ELEM_ESTADO_EN_BAJA)) {
+                        // Agregar elementos marcados como 'De Baja' a la lista
+                        // elementosDeBaja.add(elemento);
+                        remitoProcesoDTO.addElementosDeBaja(
+                                new RemitoProcesoDTO.ElementoRemito(elemLectura.getElemento_id(),
+                                        elemLectura.getCodigoBarras(),
+                                        Const.ELEM_COD_GRUPO_DEVOLUCION,
+                                        Const.ELEM_GRUPO_DEVOLUCION,
+                                        codCargaDC.get()));
+                    }
+                } });
 
             codElemFaltantesPlanta = lecturaCamion.getLecturasDetallesList()
                     .stream()
@@ -188,10 +187,10 @@ public class RemitoBussiness {
                             return false;
                         }
                         return true;
-                    })
+                      })
                     .map(elemCamion -> elemCamion.getCodigoBarras())
                     .collect(Collectors.toList());
-        }else{
+            }else{
             List<RemitosDetalle> remitosDetalles = remitosDetalleRepository.findByRemitos(operacion.getRequerimiento().getRemito().getId()) ;
             remitosDetalles.forEach(detalle ->{
                 Elementos elemento = elementosRepository.findOne(detalle.getElemento_id());
@@ -345,7 +344,7 @@ public class RemitoBussiness {
                        // elementosBussiness.crearElementoHistorico(elemContenido.getCodigo(), elemContenido.getClienteAsp_id()
                         //        , elemContenido.getClienteEmp_id(),userJose, "INGRESO");
                      });
-                   elementosRepository.save(elemento);
+                    elementosRepository.save(elemento);
                     elementosRepository.save(elementosContendor);
                     relacionOpElRepository.save(elemOp);
                 }
@@ -470,6 +469,7 @@ public class RemitoBussiness {
         String asunto = "Ingreso Remito  0001-0000"+remito.getNumeroSinPrefijo();
         SimpleDateFormat formateador = new SimpleDateFormat("dd/MM/yyyy");
 
+
             listAsunto.append("Cliente : " + descCliente.toUpperCase() + nuevalinea) ;
             listAsunto.append("Estimado/a  " + remito.getEmpleadoSolicitante().toUpperCase() + nuevalinea);
          if(operaciones.getRequerimiento().getTipoRequerimiento().equals("22")) {
@@ -477,8 +477,8 @@ public class RemitoBussiness {
          } else {
              listAsunto.append("Por intermedio del presente le informamos los movimientos de ingreso de la fecha " + formateador.format(remito.getFechaEntrega()) + nuevalinea);
          }
-             listAsunto.append(nuevalinea);
 
+             listAsunto.append(nuevalinea);
             listaMovimientos.stream().sorted(Comparator.comparing(Movimientos::getEstadoElemento)).forEach(movimiento -> {
             String elem = elementosRepository.findByIdString(movimiento.getElemento_id().longValue());
 
@@ -486,11 +486,11 @@ public class RemitoBussiness {
                     listAsunto1.append("- " + elem + espacio + "<b>Guarda y Custodia</b> " + nuevalinea);
                     listSum.add(elem);
                 }
-            if (movimiento.getEstadoElemento().equals("En Consulta") || movimiento.getEstadoElemento().equals("En Consulta S/C")) {
-                listAsunto2.append("- " + elem + espacio + "<b>Devoluci&#243;n</b> " + nuevalinea);
-                listSum1.add(elem);
-            }
 
+                if (movimiento.getEstadoElemento().equals("En Consulta") || movimiento.getEstadoElemento().equals("En Consulta S/C")) {
+                    listAsunto2.append("- " + elem + espacio + "<b>Devoluci&#243;n</b> " + nuevalinea);
+                    listSum1.add(elem);
+                }
             });
 
         if (!listSum.isEmpty()) {
@@ -504,6 +504,16 @@ public class RemitoBussiness {
             listAsunto.append("En Total : " + listSum1.size() + nuevalinea);
             listAsunto.append(nuevalinea);
         }
+
+
+
+
+
+
+
+
+
+
 
         String fin2 = addColor("Muchas gracias por su colaboraci&#243;n " + nuevalinea + " Saludos Cordiales", Color.black);
 

@@ -9,8 +9,17 @@ import java.util.List;
 
 public interface ReqHojaRutaRepository extends JpaRepository<RequerimientoHojaRuta, Long> {
     RequerimientoHojaRuta findFirstByIdRequerimientoOrderByFechaCreacionDesc(Long idReq);
-    List<RequerimientoHojaRuta> findAllByIdHojaRuta(Long idHdr);
+  //  List<RequerimientoHojaRuta> findAllByIdHojaRuta(Long idHdr);
     List<RequerimientoHojaRuta> findByIdRequerimiento(Long idReq);
+
+    @Query(value ="SELECT * "+
+            " FROM req_hoja_ruta  "+
+            " WHERE id_hoja_ruta = :idHojaRuta "+
+            " AND id_estado IN :estados" , nativeQuery = true)
+    List<RequerimientoHojaRuta> findAllByIdHojaRuta(
+            @Param("idHojaRuta") Long idHojaRuta,
+            @Param("estados") List<Integer> estados
+    );
 
     @Query(value = "SELECT r.* FROM req_hoja_ruta r " +
             "WHERE r.id_estado != :idEstado " +

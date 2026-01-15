@@ -83,6 +83,16 @@ public class Elementos {
     @Column (nullable = false)
     private Long posicion_id;
 
+    @Column(nullable = false)
+    private String ingreso_por_GyC;
+
+    @Column(nullable = false)
+    private String remitoBaja;
+
+
+    @Column(nullable = false)
+    private String UremitoCons;
+
     @ManyToOne
     @JoinColumn(name="tipoElemento_id", insertable=false, updatable=false)
     private TipoElemento tipoElemento;
@@ -127,7 +137,7 @@ public class Elementos {
     public Set<Referencia> getReferencias() {
         List<String> tipoLegajos = asList("2", "4", "6", "8");
         if(tipoLegajos.contains(getTipoElemento_id().toString()))
-        return referencias;
+            return referencias;
         else return null;
     }
 
@@ -334,6 +344,31 @@ public class Elementos {
     public void setHabilitadoCerrar(Boolean habilitadoCerrar) {
         this.habilitadoCerrar = habilitadoCerrar;
     }
+
+    public String getIngresoGyC() {
+        return ingreso_por_GyC;
+    }
+
+    public void setIngresoGyC(String ingreso_por_GyC) {
+        this.ingreso_por_GyC = ingreso_por_GyC;
+    }
+
+    public String getRemitoBaja() {
+        return remitoBaja;
+    }
+
+    public void setRemitoBaja(String remitoBaja) {
+        this.remitoBaja = remitoBaja;
+    }
+
+    public String getUremitoCons() {
+        return UremitoCons;
+    }
+
+    public void setUremitoCons(String uremitoCons) {
+        UremitoCons = uremitoCons;
+    }
+
 
 
 }

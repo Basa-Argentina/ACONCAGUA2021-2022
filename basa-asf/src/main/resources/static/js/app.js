@@ -295,7 +295,6 @@ app.controller( 'AppCtrl',
                                 $scope.realizarPasaje(requerimientoFactory.respuesta, true, false);
                                 $scope.gridApi.selection.clearSelectedRows();   //Se limpian desde los if por las promesas del diálogo de confirmación
                             }
-
                         }else{
                             $scope.realizarPasaje(requerimientoFactory.respuesta, true, false);
                             $scope.gridApi.selection.clearSelectedRows();   //Se limpian desde los if por las promesas del diálogo de confirmación
@@ -449,7 +448,6 @@ app.controller( 'AppCtrl',
 
     $scope.showOperacion = function (ev, row) {
         $scope.validateSession();
-
         row.entity.action = 'showOperacion';
 
         const tipoOperacion = row.entity.tipoOperaciones.descripcion.toLowerCase().split(" ").join("_");
@@ -540,6 +538,9 @@ app.controller( 'AppCtrl',
                         $scope.ctrl.alertMessage = "Acceso denegado.";
                     }
                 });
+                break;
+            case "enviar_correo":
+                $scope.enviarCorreo(row.entity);
                 break;
             case "digitalizar_remitos":
                 $scope.digitalizarRemitos(row.entity);
@@ -767,6 +768,7 @@ app.controller( 'AppCtrl',
         if (['17'].includes(codigoTipoOperacion)){
             $scope.dialog.subtitle += " (Verificación del Remito firmado por el Cliente)";
         }
+
 
         /* Mensaje */
         if(entity.action == 'showMensaje') $scope.dialog.subtitle = entity.requerimiento.tipoRequerimiento.descripcion.replace(/\w\S*/g, function(txt){return txt.charAt(0).toUpperCase() + txt.substr(1).toLowerCase();});
@@ -1131,7 +1133,7 @@ app.controller( 'AppCtrl',
 
         }],
         null,
-        ["Finalizar", function ($itemScope) {
+        ["Finalizar OK", function ($itemScope) {
             const row = $itemScope.selectedRow.entity;
             row.fechaEntrega = new Date(row.fechaEntrega + "T" + row.horaEntrega + "-03:00");
             if(row.requerimiento.hojaRuta_id===null || row.requerimiento.hojaRuta.estado==="Anulada"){
@@ -1151,6 +1153,33 @@ app.controller( 'AppCtrl',
                 });
             } else {
 
+                $scope.showAlert = true;
+                $scope.ctrl.alertType = "danger";
+                $scope.ctrl.alertMessage = "Requerimiento en Hoja de Ruta, debe ser removido antes de finalizarlo.";
+
+            }
+
+        }],
+        null,
+        ["Finalizar ERROR", function ($itemScope) {
+            const row = $itemScope.selectedRow.entity;
+            row.fechaEntrega = new Date(row.fechaEntrega + "T" + row.horaEntrega + "-03:00");
+            if(row.requerimiento.hojaRuta_id===null || row.requerimiento.hojaRuta.estado==="Anulada"){
+                $http({
+                    method: "POST",
+                    url: "/siguiente_operacion/finalizar/saveError",
+                    data: JSON.stringify(row),
+                    headers: {"Content-Type": "application/json"}
+                }).success(function () {
+                    $scope.aplicarFiltro();
+                }).error(function (data) {
+                    if (data.status === 405) {
+                        $scope.showAlert = true;
+                        $scope.ctrl.alertType = "danger";
+                        $scope.ctrl.alertMessage = "Acceso denegado.";
+                    }
+                });
+            } else {
                 $scope.showAlert = true;
                 $scope.ctrl.alertType = "danger";
                 $scope.ctrl.alertMessage = "Requerimiento en Hoja de Ruta, debe ser removido antes de finalizarlo.";
@@ -1290,16 +1319,16 @@ app.controller( 'AppCtrl',
                 sortingAlgorithm: sortFn
             },
             {
-                field: 'depositos.descripcion',
-                name: 'Sucursal',
-                sort: {priority: 0, direction: 'desc'},
+                field: 'requerimiento.clientesDirecciones.direcciones.direccionCompleta',
+                name: 'Direccion',
+                //  sort: {priority: 0, direction: 'desc'},
                 enableCellEdit: false ,
                 groupingShowAggregationMenu: false
             },
             {
-                field: 'turno',
-                name: 'Turno',
-                sort: {priority: 2, direction: 'asc'},
+                field: 'requerimiento.clientesDirecciones.localidades.nombre',
+                name: 'Localidad',
+                //  sort: {priority: 0, direction: 'desc'},
                 enableCellEdit: false ,
                 groupingShowAggregationMenu: false
             },
@@ -1815,6 +1844,7 @@ app.controller( 'AppCtrl',
      */
     $scope.digitalizarRemitos = function (dataSet) {
         const rowToSend = [];
+        $scope.mostrarProgreso();
 
         // verifies if one or more rows where selected
         if(dataSet instanceof Array) {
@@ -1838,6 +1868,7 @@ app.controller( 'AppCtrl',
                 headers: {'Content-Type': 'application/json'}
             }).success(function () {
                 // handle success things
+                $mdDialog.hide();
                 $scope.aplicarFiltro();
             }).error(function (data) {
                 // handle error things
@@ -1853,6 +1884,54 @@ app.controller( 'AppCtrl',
             this.ctrl.alertMessage = "No se encontraron remitos en estado correcto.";
         }
     };
+
+  /**
+    * Adds digitalizar remitos logic
+ * @param dataSet
+  */
+ $scope.enviarCorreo = function (dataSet) {
+                        const rowToSend = [];
+                        $scope.mostrarProgreso();
+
+                        // verifies if one or more rows where selected
+                        if(dataSet instanceof Array) {
+                            dataSet.forEach(function (row) {
+                                if (row.tipoOperacion_id === "88" && row.requerimiento.remito_id) {
+                                    rowToSend.push(row.id);
+                                }
+                            });
+                        } else {
+                            if (dataSet.tipoOperacion_id === "88" && dataSet.requerimiento.remito_id) {
+                                rowToSend.push(dataSet.id);
+
+                            }
+                        }
+
+                        if(rowToSend.length > 0) {
+                            $http({
+                                method: 'POST',
+                                url: "/siguiente_operacion/siguiente",
+                                data: JSON.stringify(rowToSend),
+                                headers: {'Content-Type': 'application/json'}
+                            }).success(function () {
+                                // handle success things
+                                $mdDialog.hide();
+                                $scope.aplicarFiltro();
+                            }).error(function (data) {
+                                // handle error things
+                                if (data.status === 405) {
+                                    $scope.showAlert = true;
+                                    $scope.ctrl.alertType = "danger";
+                                    $scope.ctrl.alertMessage = "Acceso denegado.";
+                                }
+                            });
+                        } else {
+                            $scope.showAlert = true;
+                            this.ctrl.alertType = "danger";
+                            this.ctrl.alertMessage = "No se encontraron remitos en estado correcto.";
+                        }
+};
+
 
     /**
      *  Adds "Imprimir Etiquetas" functionality

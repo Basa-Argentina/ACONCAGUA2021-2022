@@ -78,107 +78,106 @@ app.controller('marcarElementosCtrl', function ($scope,
      *  Adds elements to "leidos" list to check the elements
      * @param keyEvent
      */
-    $scope.agregarElemento = function(keyEvent) {
-
+    $scope.agregarElemento = function (keyEvent) {
         keyPressedIn = keyEvent.which;
 
         if (timestampIn === 0) timestampIn = performance.now();
 
-        // prevents manual entries
         const timestampOut = performance.now();
 
         if (keyPressedIn === 13) {
             $scope.showAlert = false;
 
-            if ( ($scope.elementoLeido ? $scope.elementoLeido.length : 0) == 0 ) {
+            if (!$scope.elementoLeido || $scope.elementoLeido.length === 0) {
                 warnAlertSoundCleanFlag("No puede ingresar un elemento vacío");
-            }else{
-                if((timestampOut - timestampIn) < 1500 || $scope.configAmbiente.ambiente === 'DEV'){ //Si el tiempo NO supera el límite impuesto
-                    if ($scope.elementoLeido.length < 12){ //Elementos: 12 caracteres + caracter validador
-                        $scope.showAlert    = true;
-                        $scope.alertType    = "danger";
+            } else {
+                if ((timestampOut - timestampIn) < 1500 || $scope.configAmbiente.ambiente === 'DEV') {
+                    if ($scope.elementoLeido.length < 12) {
+                        $scope.showAlert = true;
+                        $scope.alertType = "danger";
                         $scope.alertMessage = "No está permitido el ingreso manual. Debe utilizar el lector de código de barras";
-                        $scope.flagLimpiar  = true;
+                        $scope.flagLimpiar = true;
                         soundError.play();
-                    }else{
-                        //looks for matches to turn green the displayed element and adds the found ones
-                        $scope.elementoLeido = $scope.elementoLeido.substring(0,12);
-                        var $element        = $("div.md-list-item-text h4:contains(" + $scope.elementoLeido + ")");
-                        var $elementMarked  = $("md-list-item.marked div.md-list-item-text h4:contains(" + $scope.elementoLeido + ")");
+                    } else {
+                        $scope.checkReqelement($scope.elementoLeido,$scope.row.entity.id)
+                            .then(result => {
+                                if (result && result.codigo) {
+                                    // Continuar con la lógica si el elemento es válido
+                                    $scope.elementoLeido = $scope.elementoLeido.substring(0, 12);
+                                    var $element = $("div.md-list-item-text h4:contains(" + $scope.elementoLeido + ")");
+                                    var $elementMarked = $("md-list-item.marked div.md-list-item-text h4:contains(" + $scope.elementoLeido + ")");
 
-                        //* Si el elemento esta Marcado Se muestra alert
-                        if ($elementMarked.length >= 1 && $scope.elementoLeido.length === 12) {
-                            if ($elementMarked.html().trim() == $scope.elementoLeido) {
-                                warnAlertSoundCleanFlag("Elemento actualmente Ingresado.");
-                                return;
-                            }
-                        }
-
-                        if ($element.length >= 1 && $scope.elementoLeido.length === 12) {
-                            if ($element.html().trim() == $scope.elementoLeido) {
-
-                                $scope.verificarElemento($scope.elementoLeido)
-                                    .then(() => {
-                                        if($scope.tipoRequerimientoId =! '23'){
-                                        if (elementoFactory.codigo === 'contenedor'){
-
-                                            warnAlert(`El elemento ${$scope.elementoLeido} ingresado posee legajos que no se encuentran "EN SALIDA". No puede continuar`, true);
-                                            //$scope.$parent.answer('cancelar');
-                                            $scope.disableAceptar = true;
-                                            $scope.disableDividir = true;
-                                            $scope.disableControlar = true;
-                                            $scope.elementoLeido = '';
-                                        }}  else{
-                                            const index = $element.html().trim();
-                                            if(index in $scope.leidosList && $scope.leidosList[index].elemento === "")
-                                                registrosRestantes--;
-
-                                            $scope.leidosList[index] = {elemento: $scope.elementoLeido};
-                                            $element.css('color', 'green');
-                                            soundOk.play();
-
-                                            $scope.$emit('evMarcarElemento', {
-                                                totalRegistros : totalRegistros ,
-                                                validateElements : validateElements ,
-                                                registrosRestantes: registrosRestantes
-                                            });
-
+                                    if ($elementMarked.length >= 1 && $scope.elementoLeido.length === 12) {
+                                        if ($elementMarked.html().trim() == $scope.elementoLeido) {
+                                            warnAlertSoundCleanFlag("Elemento actualmente Ingresado.");
+                                            return;
                                         }
-                                        }, () => { });
-                            } else {
-                                warnAlert("El elemento no pertenece al Requerimiento actual.", true);
-                            }
-                            // if validations are disabled adds a new element
-                        } else if (!validateElements) {
-
-                            $scope.verificarElemento($scope.elementoLeido)
-                                .then(() => {
-                                    if (elementoFactory.codigo === 'contenedor'){
-                                        warnAlert(`El elemento ${$scope.elementoLeido} ingresado posee legajos que no se encuentran "EN SALIDA". No puede continuar`, true)
-                                        //$scope.$parent.answer('cancelar');
-                                        $scope.disableAceptar = true;
-                                        $scope.disableDividir = true;
-                                        $scope.disableControlar = true;
-                                        $scope.elementoLeido = '';
-                                    } else{
-                                        $scope.leidosList[$scope.elementoLeido + 1000000000000] = {elemento: $scope.elementoLeido};
-                                        soundOk.play();
-                                        $scope.$emit('evMarcarElemento', {
-                                            totalRegistros : totalRegistros ,
-                                            validateElements : validateElements ,
-                                            registrosRestantes: registrosRestantes
-                                        });
                                     }
-                                }, () => { });
-                        } else {
-                            warnAlert("El elemento no pertenece al Requerimiento actual.", true);
-                        }
+
+                                    if ($element.length >= 1 && $scope.elementoLeido.length === 12) {
+                                        if ($element.html().trim() == $scope.elementoLeido) {
+                                            $scope.verificarElemento($scope.elementoLeido)
+                                                .then(() => {
+                                                    if ($scope.tipoRequerimientoId !== '23') {
+                                                        if (elementoFactory.codigo === 'contenedor') {
+                                                            warnAlert(`El elemento ${$scope.elemenctoLeido} ingresado posee legajos que no se encuentran "EN SALIDA". No puede continuar`, true);
+                                                            $scope.disableAceptar = true;
+                                                            $scope.disableDividir = true;
+                                                            $scope.disableControlar = true;
+                                                            $scope.elementoLeido = '';
+                                                        }
+                                                     else {
+                                                        const index = $element.html().trim();
+                                                        if (index in $scope.leidosList && $scope.leidosList[index].elemento === "")
+                                                            registrosRestantes--;
+
+                                                        $scope.leidosList[index] = {elemento: $scope.elementoLeido};
+                                                        $element.css('color', 'green');
+                                                        soundOk.play();
+
+                                                        $scope.$emit('evMarcarElemento', {
+                                                            totalRegistros: totalRegistros,
+                                                            validateElements: validateElements,
+                                                            registrosRestantes: registrosRestantes
+                                                        });
+                                                    }
+                                                }});
+                                        } else {
+                                            warnAlert("El elemento no pertenece al Requerimiento actual.", true);
+                                        }
+                                    } else if (!validateElements) {
+                                        $scope.verificarElemento($scope.elementoLeido)
+                                            .then(() => {
+                                                if (elementoFactory.codigo === 'contenedor') {
+                                                    warnAlert(`El elemento ${$scope.elementoLeido} ingresado posee legajos que no se encuentran "EN SALIDA". No puede continuar`, true);
+                                                    $scope.disableAceptar = true;
+                                                    $scope.disableDividir = true;
+                                                    $scope.disableControlar = true;
+                                                    $scope.elementoLeido = '';
+                                                } else {
+                                                    $scope.leidosList[$scope.elementoLeido + 1000000000000] = {elemento: $scope.elementoLeido};
+                                                    soundOk.play();
+                                                    $scope.$emit('evMarcarElemento', {
+                                                        totalRegistros: totalRegistros,
+                                                        validateElements: validateElements,
+                                                        registrosRestantes: registrosRestantes
+                                                    });
+                                                }
+                                            });
+                                    } else {
+                                        warnAlert("El elemento no pertenece al Requerimiento actual.", true);
+                                    }
+                                }
+                            })
+                            .catch(err => {
+                                console.error(err);
+                            });
                     }
-                }else{
+                } else {
                     warnAlertSoundCleanFlag("No está permitido el ingreso manual. Debe utilizar el lector de código de barras");
                 }
             }
-        }else if ( (timestampOut - timestampIn) > 1500 && $scope.configAmbiente.ambiente === "PRD") {	//Si el tiempo supera el límite impuesto
+        } else if ((timestampOut - timestampIn) > 1500 && $scope.configAmbiente.ambiente === "PRD") {
             warnAlertSoundCleanFlag("No está permitido el ingreso manual. Debe utilizar el lector de código de barras");
         }
     };
@@ -262,6 +261,7 @@ app.controller('marcarElementosCtrl', function ($scope,
         } else {
             url = '/siguiente_operacion/legajo/siguiente';
         }
+
 
         if (sinControl){
 
@@ -376,8 +376,23 @@ app.controller('marcarElementosCtrl', function ($scope,
         $scope.elementosContenedores = elementoFactory.respuesta;
     }
 
-    $scope.mostrarMensaje = function(){
+    $scope.checkReqelement = function (codigo,operacion_id) {
+        let url = `/requerimiento/${codigo}/${operacion_id}/verificar_Reqelemento`;
 
+        return $http({
+            method: 'GET',
+            url: url,
+            headers: {'Content-Type': 'application/json'}
+        }).then((response) => {
+            return response.data;
+        }).catch((err) => {
+            const errorMessage = err.data && err.data.error ? err.data.error : "Error desconocido";
+            notifications.showError({message: errorMessage});
+            throw new Error(errorMessage);
+        });
+    }
+
+    $scope.mostrarMensaje = function(){
         $mdDialog.show({
             controller: MensajeController,
             templateUrl: 'dialogs/dialog_message',

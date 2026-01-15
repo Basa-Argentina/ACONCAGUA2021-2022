@@ -29,8 +29,8 @@ public class FiltersBussiness {
 
     public List<ClienteEmpDTO> findClienteEmp() throws Exception{
         List<ClienteEmpDTO> clienteEmpDTOList = new ArrayList<>();
-        clienteEmpRepository.findAll(new Sort(Sort.Direction.ASC, "personasJuridicas.razonSocial"))
-            .forEach(clienteEmp ->
+       // clienteEmpRepository.findAll(new Sort(Sort.Direction.ASC, "personasJuridicas.razonSocial"))
+        clienteEmpRepository.findAll().forEach(clienteEmp ->
                 clienteEmpDTOList.add(
                     new ClienteEmpDTO(
                         clienteEmp.getPersonasJuridicas().getId(),
